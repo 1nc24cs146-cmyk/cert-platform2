@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+</head>
+<body>
+    <nav>
+        <div class="logo">CertEngine Admin</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Student Login</a>
+            <a href="admin.html">Admin Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="glass-card form-container">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--accent);">Admin Login</h2>
+            <div class="form-group">
+                <label>Admin Mail</label>
+                <input type="email" id="admin-email" placeholder="admin@123.com" onkeypress="if(event.key === 'Enter') adminLogin()">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="admin-password" placeholder="••••••••" onkeypress="if(event.key === 'Enter') adminLogin()">
+            </div>
+            <button class="btn" onclick="adminLogin()">Access Admin Panel</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="dev-info">
+            <strong>Developer Options</strong> | Developed by <span>NITIN KUMAR</span> | Role: Full Stack Engineer | Email: <span>nitinkumarnitin3767@gmail.com</span> | Version: 1.0.0
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

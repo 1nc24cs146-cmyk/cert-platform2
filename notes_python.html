@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Master Certification Guide | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+    <style>
+        .notes-layout { display: flex; gap: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .sidebar { 
+            width: 280px; 
+            position: sticky; 
+            top: 100px; 
+            height: 85vh;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow-y: auto;
+        }
+        .sidebar h3 { font-size: 1rem; color: var(--accent); margin-bottom: 1rem; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 0.8rem; }
+        .sidebar a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: 0.3s; display: block; }
+        .sidebar a:hover { color: var(--primary); padding-left: 5px; }
+        
+        .content { flex: 1; }
+        .note-section { margin-bottom: 5rem; scroll-margin-top: 120px; padding: 3rem; }
+        .code-block { 
+            background: #0d1117; 
+            padding: 1.5rem; 
+            border-radius: 12px; 
+            border-left: 4px solid var(--primary);
+            font-family: 'Fira Code', monospace;
+            color: #38bdf8;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        h2 { color: var(--primary); margin-bottom: 1.5rem; font-size: 2.5rem; }
+        h3 { color: var(--secondary); margin-top: 2.5rem; border-left: 3px solid var(--primary); padding-left: 15px; margin-bottom: 1rem; }
+        p { line-height: 1.8; color: var(--text-muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+        .test-tip { color: #fbbf24; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 1rem; letter-spacing: 1px; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: rgba(255,255,255,0.02); border-radius: 12px; overflow: hidden; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+        
+        .lab-box { background: rgba(99, 102, 241, 0.05); border: 1px dashed var(--secondary); padding: 1.5rem; border-radius: 12px; margin-top: 2rem; }
+        .lab-box h4 { color: var(--secondary); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        
+        .key-points {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+        .key-points h4 { color: #10b981; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .key-points ul { list-style: none; padding: 0; }
+        .key-points li { margin-bottom: 0.5rem; color: #d1d5db; display: flex; align-items: flex-start; gap: 10px; }
+        .key-points li::before { content: "✔"; color: #10b981; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CertEngine Masterclass</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="certification.html">Certification</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logoutStudent()">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="notes-layout">
+            <aside class="sidebar">
+                <h3>Python Syllabus</h3>
+                <ul>
+                    <li><a href="#mod1">Module 1: Syntax & Basics</a></li>
+                    <li><a href="#mod2">Module 2: Data Structures</a></li>
+                    <li><a href="#mod3">Module 3: OOP in Python</a></li>
+                    <li><a href="#mod4">Module 4: Advanced Logic</a></li>
+                    <li><a href="#mod5">Module 5: Standard Library</a></li>
+                </ul>
+            </aside>
+
+            <div class="content">
+                <!-- MODULE 1 -->
+                <section id="mod1" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 1</span>
+                    <h2>Module 1: Syntax & Basics</h2>
+                    <p>Python is a high-level, interpreted language created by <strong>Guido van Rossum</strong>. It emphasizes code readability and allows programmers to express concepts in fewer lines of code compared to C++ or Java.</p>
+                    
+                    <h3>1.1 Variables and Dynamic Typing</h3>
+                    <p>In Python, you don't need to declare a variable type. The type is determined at runtime based on the value assigned. This is known as <strong>Dynamic Typing</strong>.</p>
+                    <div class="code-block">
+# Syntax
+variable_name = value
+
+# Example
+x = 10          # Integer
+name = "Nitin"  # String
+pi = 3.14       # Float
+is_active = True # Boolean
+                    </div>
+
+                    <h3>1.2 Deep Dive: Math & Logic Operators</h3>
+                    <p>Beyond standard addition, Python provides specialized operators that are frequently tested in certification exams.</p>
+                    <table>
+                        <thead>
+                            <tr><th>Operator</th><th>Name</th><th>Syntax</th><th>Explanation</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>**</td><td>Exponentiation</td><td><code>a ** b</code></td><td>Calculates a raised to the power b.</td></tr>
+                            <tr><td>//</td><td>Floor Division</td><td><code>a // b</code></td><td>Divides and rounds DOWN to the nearest whole number.</td></tr>
+                            <tr><td>%</td><td>Modulo</td><td><code>a % b</code></td><td>Returns the REMAINDER of a division.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Arithmetic & Type Conversion</h4>
+                        <div class="code-block">
+# This program demonstrates input handling and math operations
+num1 = input("Enter first number: ")
+num2 = input("Enter second number: ")
+
+# Critical: input() returns a string, so we must convert to int
+a = int(num1)
+b = int(num2)
+
+print(f"Addition: {a + b}")
+print(f"Power (a^b): {a ** b}")
+print(f"Integer Quotient: {a // b}")
+print(f"Remainder: {a % b}")
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 1: Key Highlights</h4>
+                        <ul>
+                            <li>Python is interpreted and uses dynamic typing (no declaration needed).</li>
+                            <li>The <code>//</code> operator performs floor division, always rounding down.</li>
+                            <li>Input from <code>input()</code> is always a string and must be cast for math.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 2 -->
+                <section id="mod2" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 2</span>
+                    <h2>Module 2: Data Structures</h2>
+                    <p>Python's built-in data structures are the backbone of the language. Understanding Mutability is key to passing the certification.</p>
+                    
+                    <h3>2.1 Lists (Mutable)</h3>
+                    <p>Lists are ordered collections that can be modified. You can add, remove, or change elements.</p>
+                    <div class="code-block">
+# Syntax: list = [item1, item2, ...]
+fruits = ["apple", "banana"]
+fruits.append("cherry")  # Add to end
+fruits.pop(0)            # Remove by index
+                    </div>
+
+                    <h3>2.2 Tuples (Immutable)</h3>
+                    <p>Tuples are similar to lists but <strong>cannot be changed</strong> after creation. They are faster and safer for data that shouldn't move.</p>
+                    <div class="code-block">
+# Syntax: tuple = (item1, item2, ...)
+coordinates = (10.5, 20.1)
+# coordinates[0] = 5.0  # This would raise a TypeError!
+                    </div>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Advanced List Slicing & Dictionaries</h4>
+                        <div class="code-block">
+# Dictionaries (Key-Value pairs)
+student = {
+    "name": "Nitin",
+    "scores": [95, 88, 92],
+    "graduated": False
+}
+
+# List Slicing: [start:stop:step]
+nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+evens = nums[0:10:2] # Result: [0, 2, 4, 6, 8]
+
+print(f"Student {student['name']} scored {sum(student['scores'])}")
+print(f"Extracted Evens: {evens}")
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 2: Key Highlights</h4>
+                        <ul>
+                            <li>Lists are mutable (changeable), while Tuples are immutable (read-only).</li>
+                            <li>List slicing syntax is <code>[start:stop:step]</code>.</li>
+                            <li>Dictionaries use key-value pairs for O(1) average lookup time.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 3 -->
+                <section id="mod3" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 3</span>
+                    <h2>Module 3: OOP in Python</h2>
+                    <p>Object-Oriented Programming (OOP) allows for code reuse through Classes and Inheritance.</p>
+                    
+                    <h3>3.1 The 'self' Keyword and __init__</h3>
+                    <p><code>self</code> represents the instance of the class. <code>__init__</code> is the constructor method called when an object is created.</p>
+                    <div class="code-block">
+class Car:
+    def __init__(self, brand, year):
+        self.brand = brand
+        self.year = year
+    
+    def display_info(self):
+        return f"{self.year} {self.brand}"
+
+my_car = Car("Tesla", 2023)
+                    </div>
+
+                    <h3>3.2 Inheritance & Method Overriding</h3>
+                    <p>A child class can inherit attributes and methods from a parent class using the syntax <code>class Child(Parent):</code>.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Full OOP Implementation</h4>
+                        <div class="code-block">
+class Animal:
+    def speak(self):
+        print("Animal makes a sound")
+
+class Dog(Animal):
+    def speak(self):
+        super().speak() # Call parent method
+        print("Dog barks")
+
+class Cat(Animal):
+    def speak(self):
+        print("Cat meows")
+
+# Polymorphism in action
+pets = [Dog(), Cat()]
+for pet in pets:
+    pet.speak()
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 3: Key Highlights</h4>
+                        <ul>
+                            <li>The <code>self</code> keyword refers to the current instance of a class.</li>
+                            <li>Inheritance allows code reuse via the <code>super()</code> function.</li>
+                            <li>Polymorphism allows different classes to share the same method names.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 4 -->
+                <section id="mod4" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 4</span>
+                    <h2>Module 4: Advanced Logic</h2>
+                    <p>This module covers high-tier Python features like Decorators, Generators, and List Comprehensions.</p>
+                    
+                    <h3>4.1 List Comprehension</h3>
+                    <p>A concise way to create lists based on existing lists. Syntax: <code>[expression for item in list if condition]</code>.</p>
+                    <div class="code-block">
+# Traditional way
+sq = []
+for x in range(5): sq.append(x*x)
+
+# Pythonic way (Comprehension)
+sq = [x*x for x in range(5)]
+                    </div>
+
+                    <h3>4.2 Generators (The yield Keyword)</h3>
+                    <p>Generators don't store values in memory. They "yield" them one by one, making them highly efficient for large datasets.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Decorators & Exceptions</h4>
+                        <div class="code-block">
+def bold_decorator(func):
+    def wrapper():
+        return "<b>" + func() + "</b>"
+    return wrapper
+
+@bold_decorator
+def greet():
+    return "Hello Certification"
+
+# Error Handling
+try:
+    print(greet())
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print(f"Logic Error: {e}")
+finally:
+    print("Execution Finished.")
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 4: Key Highlights</h4>
+                        <ul>
+                            <li>List comprehensions provide a concise way to create filtered lists.</li>
+                            <li>Generators use <code>yield</code> to save memory by producing items lazily.</li>
+                            <li>Use <code>try-except-finally</code> to handle runtime logic errors safely.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 5 -->
+                <section id="mod5" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 5</span>
+                    <h2>Module 5: Standard Library & Performance</h2>
+                    <p>Mastering the standard library is essential for real-world engineering tasks.</p>
+                    
+                    <h3>5.1 Regular Expressions (re)</h3>
+                    <p>Pattern matching is used for validation (emails, phone numbers, etc.).</p>
+                    <div class="code-block">
+import re
+pattern = r"\d{3}-\d{3}" # Matches 123-456
+text = "My ID is 101-202"
+match = re.search(pattern, text)
+                    </div>
+
+                    <h3>5.2 Global Interpreter Lock (GIL)</h3>
+                    <p>The GIL is a mutex that protects access to Python objects, preventing multiple native threads from executing Python bytecodes at once. This is why <strong>Multiprocessing</strong> is preferred over Multithreading for CPU-bound tasks.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: JSON & OS Interaction</h4>
+                        <div class="code-block">
+import json
+import os
+
+data = '{"name": "Python", "version": 3.11}'
+# Parse JSON
+parsed = json.loads(data)
+
+# Check OS details
+current_dir = os.getcwd()
+print(f"Working in: {current_dir}")
+print(f"Language: {parsed['name']} {parsed['version']}")
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 5: Key Highlights</h4>
+                        <ul>
+                            <li>Regular expressions (<code>re</code>) are the industry standard for pattern matching.</li>
+                            <li>The GIL prevents true multi-threading for CPU-bound tasks in Python.</li>
+                            <li>JSON and OS modules are essential for enterprise file and API handling.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <a href="test.html?subject=python" class="btn" style="max-width: 400px; text-decoration: none; display: inline-block; padding: 1.5rem; font-size: 1.3rem; background: linear-gradient(to right, #8b5cf6, #ec4899);">🚀 Attempt Python Master Test</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+            const sub = localStorage.getItem('studentSubject');
+            const layout = document.querySelector('.notes-layout');
+            
+            if (!isLoggedIn) {
+                if (layout) layout.style.display = 'none';
+                
+                const gateHTML = `
+                    <div id="premium-restricted-gate" style="margin: 5rem auto; max-width: 800px; width: 90%; text-align: center; padding: 5rem 2rem; border: 2px dashed rgba(56, 189, 248, 0.3); border-radius: 40px; background: rgba(13, 17, 23, 0.8); backdrop-filter: blur(20px); animation: fadeInUp 0.8s ease;">
+                        <div style="font-size: 7rem; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.4));">🔒</div>
+                        <h2 style="color: #38bdf8; margin-bottom: 2rem; font-size: 3rem; font-weight: 800; letter-spacing: -1px;">Access Restricted</h2>
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 4rem; font-size: 1.2rem; line-height: 1.8; max-width: 500px; margin-left: auto; margin-right: auto;">Please register or login with your account for all the course and sandbox.</p>
+                        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #3b82f6; border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);">Student Portal Login</a>
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(0,0,0,0.3);">Register Account</a>
+                        </div>
+                    </div>
+                `;
+                document.querySelector('main').insertAdjacentHTML('afterbegin', gateHTML);
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

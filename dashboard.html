@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=1.2">
+    <script>
+        // Simple auth check
+        if(localStorage.getItem('studentLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+    <nav>
+        <div class="logo">CertEngine Dashboard</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="certification.html">Certification</a>
+            <a href="#" onclick="logoutStudent()">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero" style="margin-bottom: 2rem;">
+            <h2>Certification Modules</h2>
+            <p>Access your notes and practice questions below. 
+                <span style="color: #94a3b8; font-weight: 500;">Learning Track: <span id="student-subject" style="color: white; font-weight: 800;">Python</span></span>
+            </p>
+        </div>
+
+        <!-- Premium Feedback Bar (Upper Dashboard) -->
+        </div>
+
+        <div class="subjects-grid">
+            <!-- Python -->
+            <div class="glass-card" id="card-Python" style="display: none;">
+                <h3 style="color: var(--accent); margin-bottom: 1rem;">Python</h3>
+                <a href="notes_python.html?v=1.1" class="btn" style="display:inline-block; text-align:center; text-decoration:none; margin-bottom: 0.5rem; padding: 0.5rem;">📖 Read PDF Notes</a>
+                <a href="test.html?subject=python" class="btn" style="display:inline-block; text-align:center; text-decoration:none; margin-bottom: 0.5rem; padding: 0.5rem; background: linear-gradient(to right, #8b5cf6, #ec4899);">🎓 Take MCQ Test</a>
+                <a href="coding_sandbox.html?subject=python" class="btn" style="display:inline-block; text-align:center; text-decoration:none; margin-bottom: 1rem; padding: 0.5rem; background: linear-gradient(to right, #3a7bd5, #00d2ff);">💻 Python Coding Sandbox (25 Problems)</a>
+                <h4>Practice Master Questions</h4>
+                <div class="questions-list">
+                    <div class="question-item">
+                        <h4>Q: Explain List Comprehension in Python?</h4>
+                        <p>It's a concise way to create lists. <br><strong>Example:</strong> <code>[x**2 for x in range(5)]</code> creates <code>[0, 1, 4, 9, 16]</code>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Java -->
+            <div class="glass-card" id="card-Java" style="display: none;">
+                <h3 style="color: #f59e0b; margin-bottom: 1rem;">Java</h3>
+                <a href="notes_java.html?v=1.1" class="btn" style="background: linear-gradient(to right, #f59e0b, #d97706); display:inline-block; text-align:center; text-decoration:none; margin-bottom: 0.5rem; padding: 0.5rem;">📖 Read Master Notes</a>
+                <a href="test.html?subject=java" class="btn" style="display:inline-block; text-align:center; text-decoration:none; margin-bottom: 0.5rem; padding: 0.5rem; background: linear-gradient(to right, #8b5cf6, #ec4899);">🎓 Take MCQ Test</a>
+                <a href="coding_sandbox.html?subject=java" class="btn" style="display:inline-block; text-align:center; text-decoration:none; margin-bottom: 1rem; padding: 0.5rem; background: linear-gradient(to right, #3a7bd5, #00d2ff);">💻 Java Coding Sandbox (25 Problems)</a>
+                <h4>Practice Master Questions</h4>
+                <div class="questions-list">
+                    <div class="question-item">
+                        <h4>Q: Explain Method Overloading vs Overriding?</h4>
+                        <p><strong>Overloading:</strong> Same name, different parameters (Compile-time). <br><strong>Overriding:</strong> Same name, same parameters in child class (Runtime).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C -->
+            <div class="glass-card" id="card-C" style="display: none;">
+                <h3 style="color: #10b981; margin-bottom: 1rem;">C Language</h3>
+                <a href="notes_c.html?v=1.1" class="btn" style="background: linear-gradient(to right, #10b981, #059669); display:inline-block; text-align:center; text-decoration:none; margin-bottom: 0.5rem; padding: 0.5rem;">📖 Read Master Notes</a>
+                <a href="test.html?subject=c" class="btn" style="display:inline-block; text-align:center; text-decoration:none; margin-bottom: 0.5rem; padding: 0.5rem; background: linear-gradient(to right, #8b5cf6, #ec4899);">🎓 Take MCQ Test</a>
+                <a href="coding_sandbox.html?subject=c" class="btn" style="display:inline-block; text-align:center; text-decoration:none; margin-bottom: 1rem; padding: 0.5rem; background: linear-gradient(to right, #3a7bd5, #00d2ff);">💻 C Coding Sandbox (25 Problems)</a>
+                <h4>Practice Master Questions</h4>
+                <div class="questions-list">
+                    <div class="question-item">
+                        <h4>Q: What is the use of 'struct' in C?</h4>
+                        <p>Structs allow you to group different data types into a single unit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            <script>
+            // Subject filtering logic (Inclusive View)
+            window.addEventListener('DOMContentLoaded', () => {
+                const sub = localStorage.getItem('studentSubject');
+                const validSubjects = ['Python', 'Java', 'C'];
+                
+                // Show all cards but dim non-enrolled ones
+                document.querySelectorAll('.glass-card[id^="card-"]').forEach(c => {
+                    c.style.display = 'block';
+                    const cardId = c.id.replace('card-', '');
+                    
+                    if (sub === cardId) {
+                        c.style.border = '2px solid var(--primary)';
+                        c.style.boxShadow = '0 0 40px rgba(56, 189, 248, 0.15)';
+                        const badge = document.createElement('div');
+                        badge.innerText = "CURRENT TRACK";
+                        badge.style.cssText = "background: var(--primary); color: white; display: inline-block; padding: 4px 12px; border-radius: 10px; font-size: 0.7rem; font-weight: 800; margin-bottom: 1rem;";
+                        c.prepend(badge);
+                    }
+                });
+
+                if (!sub || !validSubjects.includes(sub)) {
+                    // Show selection gateway if no subject selected
+                    const container = document.querySelector('.subjects-grid');
+                    const promptHTML = `
+                        <div class="glass-card" style="grid-column: 1/-1; text-align: center; padding: 4rem 2rem; border: 2px dashed var(--primary); background: rgba(56, 189, 248, 0.02);">
+                            <div style="font-size: 4rem; margin-bottom: 1.5rem;">🚀</div>
+                            <h2 style="color: white; margin-bottom: 1rem; font-size: 2.2rem; font-weight: 800;">Select Your Engineering Course</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 3rem; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">Unlock your specialized curriculum, certification tests, and logic sandbox by choosing your primary track.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                                <div class="glass-card" style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2);">
+                                    <div style="font-size: 3rem; margin-bottom: 1rem;">🐍</div>
+                                    <h3 style="color: #38bdf8; margin-bottom: 1rem;">Python Master</h3>
+                                    <button onclick="setTrack('Python')" class="btn" style="width: 100%; background: #38bdf8;">Start Course</button>
+                                </div>
+                                <div class="glass-card" style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2);">
+                                    <div style="font-size: 3rem; margin-bottom: 1rem;">☕</div>
+                                    <h3 style="color: #f59e0b; margin-bottom: 1rem;">Java Architect</h3>
+                                    <button onclick="setTrack('Java')" class="btn" style="width: 100%; background: #f59e0b;">Start Course</button>
+                                </div>
+                                <div class="glass-card" style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2);">
+                                    <div style="font-size: 3rem; margin-bottom: 1rem;">💻</div>
+                                    <h3 style="color: #10b981; margin-bottom: 1rem;">C Engineering</h3>
+                                    <button onclick="setTrack('C')" class="btn" style="width: 100%; background: #10b981;">Start Course</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.innerHTML = promptHTML;
+                }
+            });
+
+            function setTrack(subject) {
+                if (confirm(`Switching to ${subject} Track will prioritize its materials. Continue?`)) {
+                    localStorage.setItem('studentSubject', subject);
+                    location.reload();
+                }
+            }
+        </script>
+
+        <!-- Premium Feedback Bar (Lower Dashboard) -->
+        <div class="glass-card animate-fade" style="margin: 4rem 2rem 3rem 2rem; padding: 1.5rem 2rem; border-radius: 20px; background: linear-gradient(135deg, rgba(58, 123, 213, 0.1), rgba(0, 210, 255, 0.1)); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <h3 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 0.3rem;">How is your learning experience?</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Your feedback drives our daily platform optimizations.</p>
+            </div>
+            <form onsubmit="submitFeedback(event, this)" style="display: flex; gap: 1rem; flex: 2; min-width: 400px; align-items: center;">
+                <input type="text" name="name" placeholder="Name" style="flex: 1; padding: 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white; font-size: 0.9rem;" required>
+                <input type="text" name="message" placeholder="Quick feedback or feature request..." style="flex: 2; padding: 0.7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.2); color: white; font-size: 0.9rem;" required>
+                <button type="submit" class="btn" style="padding: 0.7rem 1.5rem; margin: 0; background: var(--primary); white-space: nowrap;">Send Feedback</button>
+            </form>
+        </div>
+
+        <div class="hero" style="margin-top: 4rem; margin-bottom: 2rem; text-align: center;">
+            <h2>Additional Study Materials</h2>
+            <p>New global notes uploaded by instructors.</p>
+        </div>
+
+        <div id="global-notes-container" class="subjects-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+            <!-- Global notes will be loaded here -->
+            <div class="glass-card" style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">
+                Checking for new study materials...
+            </div>
+        </div>
+
+        <script>
+            async function loadGlobalNotes() {
+                try {
+                    const res = await fetch('/cgi-bin/manage_notes.py');
+                    const data = await res.json();
+                    const container = document.getElementById('global-notes-container');
+                    
+                    if (data.status === 'success' && data.notes.length > 0) {
+                        container.innerHTML = data.notes.map(n => `
+                            <div class="glass-card" style="text-align: center; border-top: 3px solid var(--accent);">
+                                <h3 style="color: var(--text-main); margin-bottom: 1rem;">${n.title}</h3>
+                                <a href="${n.url}" target="_blank" class="btn" style="display:inline-block; text-decoration:none; padding: 0.5rem; background: var(--surface-hover);">📖 View PDF</a>
+                            </div>
+                        `).join('');
+                    } else {
+                        container.innerHTML = '<div class="glass-card" style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No additional global notes yet.</div>';
+                    }
+                } catch (e) {
+                    document.getElementById('global-notes-container').innerHTML = '<div>Error loading notes.</div>';
+                }
+            }
+            
+            window.addEventListener('DOMContentLoaded', loadGlobalNotes);
+        </script>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>Cert<span>Engine</span></h2>
+                <p>Execution-Centric Engineering Architectures for Deterministic Operational Scale. High-tier certification platform for the next generation of engineers.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Certifications</h4>
+                <ul>
+                    <li><a href="certification.html">Python Master</a></li>
+                    <li><a href="certification.html">Java Architect</a></li>
+                    <li><a href="certification.html">C Core Engineer</a></li>
+                    <li><a href="certification.html">AI Specialist</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Training</h4>
+                <ul>
+                    <li><a href="coding_sandbox.html">Coding Sandbox</a></li>
+                    <li><a href="dashboard.html">Learning Path</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:nitinkumarnitin3767@gmail.com">nitinkumarnitin3767@gmail.com</a></li>
+                    <li><a href="tel:+91-8496843611">+91-8496843611</a></li>
+                    <li><a href="#">Book a Consultation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CertEngine. All rights reserved. | Developed by <span>NITIN KUMAR</span></p>
+            <p>Built for real-world results</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=1.2"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+            const layout = document.querySelector('main');
+            
+            if (!isLoggedIn) {
+                if (layout) layout.style.display = 'none';
+                
+                const gateHTML = `
+                    <div id="premium-restricted-gate" style="margin: 5rem auto; max-width: 800px; width: 90%; text-align: center; padding: 5rem 2rem; border: 2px dashed rgba(56, 189, 248, 0.3); border-radius: 40px; background: rgba(13, 17, 23, 0.8); backdrop-filter: blur(20px); animation: fadeInUp 0.8s ease;">
+                        <div style="font-size: 7rem; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.4));">🔒</div>
+                        <h2 style="color: #38bdf8; margin-bottom: 2rem; font-size: 3rem; font-weight: 800; letter-spacing: -1px;">Access Restricted</h2>
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 4rem; font-size: 1.2rem; line-height: 1.8; max-width: 500px; margin-left: auto; margin-right: auto;">Please register or login with your account for all the course and sandbox.</p>
+                        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #3b82f6; border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);">Student Portal Login</a>
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(0,0,0,0.3);">Register Account</a>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('afterbegin', gateHTML);
+            }
+        });
+    </script>
+</body>
+</html>

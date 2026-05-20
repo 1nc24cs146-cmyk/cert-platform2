@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Sandbox | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .sandbox-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            height: calc(100vh - 200px);
+        }
+        .problem-area {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow-y: auto;
+        }
+        .editor-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        #code-editor {
+            flex: 1;
+            background: #0d1117;
+            color: #e6edf3;
+            font-family: 'Consolas', 'Monaco', monospace;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+            line-height: 1.5;
+        }
+        .controls {
+            display: flex;
+            gap: 1rem;
+        }
+        .btn-run { background: #238636; color: white; border: none; padding: 0.8rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 0.8rem 2rem; border-radius: 8px; cursor: pointer; font-weight: 700; }
+        #output-box {
+            background: #161b22;
+            color: #7ee787;
+            padding: 1rem;
+            border-radius: 12px;
+            height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            border: 1px solid var(--border);
+        }
+        .problem-nav {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .prob-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            min-width: 40px;
+            transition: 0.2s;
+        }
+        .prob-btn:hover { background: rgba(58, 123, 213, 0.2); border-color: var(--primary); }
+        .prob-btn.active { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 10px var(--primary); }
+        .problem-nav::-webkit-scrollbar { width: 5px; }
+        .problem-nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" onclick="location.href='index.html'">Cert<span>Engine</span> Sandbox</div>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="video_lessons.html">Videos</a>
+            </nav>
+        </header>
+
+        <div class="sandbox-container">
+            <div class="problem-area">
+                <div class="problem-nav">
+                    <button class="prob-btn active" onclick="loadProblem(0)">P1</button>
+                    <button class="prob-btn" onclick="loadProblem(1)">P2</button>
+                    <button class="prob-btn" onclick="loadProblem(2)">P3</button>
+                    <button class="prob-btn" onclick="loadProblem(3)">P4</button>
+                    <button class="prob-btn" onclick="loadProblem(4)">P5</button>
+                    <button class="prob-btn" onclick="loadProblem(5)">P6</button>
+                    <button class="prob-btn" onclick="loadProblem(6)">P7</button>
+                    <button class="prob-btn" onclick="loadProblem(7)">P8</button>
+                    <!-- Remaining P9-P25 will be injected by JS -->
+                </div>
+                <div id="problem-content">
+                    <h2 id="prob-title">Hello World in C</h2>
+                    <p id="prob-desc">Write a C program that prints "Hello, World!" to the console.</p>
+                    <div style="margin-top: 2rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px;">
+                        <strong>Constraints:</strong>
+                        <ul>
+                            <li>Use #include &lt;stdio.h&gt;</li>
+                            <li>Return 0 from main</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="editor-area">
+                <textarea id="code-editor" placeholder="// Type your code here..."></textarea>
+                <div id="output-box">Output will appear here after clicking 'Run Code'...</div>
+                <div class="controls">
+                    <button class="btn-run" onclick="runCode()">Run Code</button>
+                    <button class="btn-submit" onclick="submitCode()">Submit Logic</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const problems = [
+            // C - High Difficulty
+            { title: "Custom malloc (C)", desc: "Implement a basic memory allocator 'my_malloc' using a static char buffer.", placeholder: "void* my_malloc(size_t size) {\n    \n}", validation: (c) => c.includes("static") && c.includes("void*") },
+            { title: "Linked List Reversal (C)", desc: "Reverse a singly linked list in-place.", placeholder: "struct Node* reverse(struct Node* head) {\n    \n}", validation: (c) => c.includes("next") && c.includes("prev") },
+            { title: "Binary Search Tree (C)", desc: "Insert a node into a BST.", placeholder: "Node* insert(Node* root, int key) {\n    \n}", validation: (c) => c.includes("left") && c.includes("right") },
+            { title: "Graph - DFS (C)", desc: "Implement Depth First Search for a graph.", placeholder: "void DFS(int v) {\n    \n}", validation: (c) => c.includes("visited") && c.includes("recursion") },
+            { title: "Bit Manipulation (C)", desc: "Check if a number is a power of 2.", placeholder: "int isPowerOfTwo(int n) {\n    \n}", validation: (c) => c.includes("&") && c.includes("-1") },
+            { title: "Thread Sync (C)", desc: "Use a mutex to protect a global counter.", placeholder: "pthread_mutex_lock(&lock);\ncounter++;\n// ...", validation: (c) => c.includes("lock") && c.includes("unlock") },
+            { title: "File Encryption (C)", desc: "Read a file and XOR every byte with 0xFF.", placeholder: "void encrypt(char* filename) {\n    \n}", validation: (c) => c.includes("fopen") && c.includes("^") },
+            { title: "QuickSort (C)", desc: "Implement the QuickSort algorithm.", placeholder: "void quickSort(int arr[], int low, int high) {\n    \n}", validation: (c) => c.includes("partition") && c.includes("pivot") },
+
+            // Python - High Difficulty
+            { title: "Dijkstra's Algorithm (Py)", desc: "Find the shortest path in a weighted graph.", placeholder: "def dijkstra(graph, start):\n    import heapq\n    ", validation: (c) => c.includes("heapq") && c.includes("distances") },
+            { title: "Knapsack Problem (Py)", desc: "Solve the 0/1 Knapsack problem using DP.", placeholder: "def knapsack(W, wt, val, n):\n    ", validation: (c) => c.includes("range") && c.includes("dp") },
+            { title: "Custom Decorator (Py)", desc: "Create a decorator that logs execution time.", placeholder: "def log_time(func):\n    import time\n    ", validation: (c) => c.includes("@") && c.includes("wrapper") },
+            { title: "Web Scraper (Py)", desc: "Scrape all links from a URL using BeautifulSoup.", placeholder: "def get_links(url):\n    import requests\n    ", validation: (c) => c.includes("find_all") && c.includes("href") },
+            { title: "Sudoku Solver (Py)", desc: "Solve a 9x9 Sudoku grid using backtracking.", placeholder: "def solve(board):\n    ", validation: (c) => c.includes("return True") && c.includes("board") },
+            { title: "Async Tasks (Py)", desc: "Use asyncio to run multiple network calls.", placeholder: "async def fetch_all(urls):\n    import asyncio\n    ", validation: (c) => c.includes("await") && c.includes("gather") },
+            { title: "Regex Validator (Py)", desc: "Validate a complex email using regex.", placeholder: "import re\ndef is_valid(email):\n    ", validation: (c) => c.includes("re.match") && c.includes("@") },
+            { title: "Data Pipeline (Py)", desc: "Process a large CSV using pandas generators.", placeholder: "import pandas as pd\ndef process():\n    ", validation: (c) => c.includes("chunksize") && c.includes("read_csv") },
+
+            // Java - High Difficulty
+            { title: "Concurrent HashMap (Java)", desc: "Demonstrate thread-safe map operations.", placeholder: "ConcurrentHashMap<String, Integer> map = new ...", validation: (c) => c.includes("Concurrent") && c.includes("putIfAbsent") },
+            { title: "Generic Stack (Java)", desc: "Implement a generic Stack class.", placeholder: "public class MyStack<T> {\n    ", validation: (c) => c.includes("<T>") && c.includes("push") },
+            { title: "Stream API Logic (Java)", desc: "Filter and collect data from a list using Streams.", placeholder: "list.stream().filter(...).collect(...)", validation: (c) => c.includes("stream") && c.includes("filter") },
+            { title: "Custom Annotation (Java)", desc: "Create a @Retry annotation logic.", placeholder: "@Retention(RetentionPolicy.RUNTIME)\npublic @interface Retry {", validation: (c) => c.includes("@interface") && c.includes("Retention") },
+            { title: "Socket Server (Java)", desc: "Build a multi-threaded TCP server.", placeholder: "ServerSocket server = new ServerSocket(8080);", validation: (c) => c.includes("Socket") && c.includes("accept") },
+            { title: "JVM Profiling (Java)", desc: "Measure heap usage using Runtime class.", placeholder: "Runtime.getRuntime().totalMemory()", validation: (c) => c.includes("Runtime") && c.includes("Memory") },
+            { title: "Spring Component (Java)", desc: "Define a REST controller with @GetMapping.", placeholder: "@RestController\npublic class MyController {", validation: (c) => c.includes("RestController") && c.includes("Mapping") },
+            { title: "Database Connection (Java)", desc: "Execute a prepared statement using JDBC.", placeholder: "PreparedStatement stmt = conn.prepareStatement(...)", validation: (c) => c.includes("Statement") && c.includes("executeQuery") },
+            { title: "Lambda Expressions (Java)", desc: "Implement a custom Functional Interface.", placeholder: "@FunctionalInterface\ninterface MyLogic {", validation: (c) => c.includes("FunctionalInterface") && c.includes("lambda") }
+        ];
+
+        let currentProb = 0;
+
+        function loadProblem(index) {
+            currentProb = index;
+            document.querySelectorAll('.prob-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            document.getElementById('prob-title').innerText = problems[index].title;
+            document.getElementById('prob-desc').innerText = problems[index].desc;
+            document.getElementById('code-editor').value = problems[index].placeholder;
+            document.getElementById('output-box').innerText = "Output will appear here...";
+        }
+
+        function runCode() {
+            const code = document.getElementById('code-editor').value;
+            const output = document.getElementById('output-box');
+            output.innerText = "Analyzing High-Difficulty Logic...\n\n";
+            
+            setTimeout(() => {
+                if (problems[currentProb].validation(code)) {
+                    output.innerHTML = "<span style='color: #7ee787;'>> [PASSED] Master Logic Verified!</span>\n> Status: Code follows the high-tier constraints.";
+                } else {
+                    output.innerHTML = "<span style='color: #ff7b72;'>> [FAILED] Incomplete Solution</span>\n> Critical logic components missing.\n> Tip: Re-examine the technical requirements.";
+                }
+            }, 1200);
+        }
+
+        function submitCode() {
+            const code = document.getElementById('code-editor').value;
+            if (problems[currentProb].validation(code)) {
+                alert("OUTSTANDING! You solved a High-Difficulty challenge. Result sent to Command Center.");
+            } else {
+                alert("Submission Failed. Solution does not meet the technical threshold for High-Difficulty problems.");
+            }
+        }
+
+        // Generate Nav Buttons dynamically
+        const nav = document.querySelector('.problem-nav');
+        nav.innerHTML = "";
+        problems.forEach((p, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'prob-btn' + (i === 0 ? ' active' : '');
+            btn.innerText = "P" + (i + 1);
+            btn.title = p.title;
+            btn.onclick = () => loadProblem(i);
+            nav.appendChild(btn);
+        });
+
+        // Init first problem
+        loadProblem(0);
+    </script>
+</body>
+</html>

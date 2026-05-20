@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Command Center | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=1.2">
+    <style>
+        .dashboard-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stats-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);
+        }
+        .stats-card h2 {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        .stats-card p {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            background: transparent;
+        }
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        td {
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        td:first-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; }
+        td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; }
+        
+        .badge {
+            background: rgba(0, 210, 255, 0.1);
+            color: #00d2ff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CertEngine Admin</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="dashboard-container">
+            <div class="hero" style="margin-bottom: 2rem; text-align: center;">
+                <h2>Admin Command Center</h2>
+                <p>Manage and monitor student registrations.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <h2 id="total-users">0</h2>
+                    <p>Total Registered Students</p>
+                </div>
+                <div class="stats-card">
+                    <h2 id="total-feedback">0</h2>
+                    <p>Feedback Received</p>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <input type="text" id="search-input" placeholder="Search students by name..." style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main); font-size: 1rem;" onkeyup="filterStudents()">
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Registered Email ID</th>
+                    </tr>
+                </thead>
+                <tbody id="user-table-body">
+                    <tr>
+                        <td colspan="3" style="text-align: center;">Loading data...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="hero" style="margin-top: 4rem; margin-bottom: 2rem; text-align: center;">
+                <h2>Student Feedback</h2>
+                <p>Messages directly from the portal users.</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%">Name</th>
+                        <th style="width: 25%">Email</th>
+                        <th style="width: 55%">Message</th>
+                    </tr>
+                </thead>
+                <tbody id="feedback-table-body">
+                    <tr>
+                        <td colspan="3" style="text-align: center;">Loading feedback...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="hero" style="margin-top: 4rem; margin-bottom: 2rem; text-align: center;">
+                <h2>Manage Study Notes</h2>
+                <p>Add or update learning materials for students.</p>
+            </div>
+
+            <div class="card glass" style="padding: 2rem; border-radius: 12px; margin-bottom: 4rem;">
+                <form id="note-form" onsubmit="saveNote(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label style="display:block; margin-bottom: 0.5rem; color: var(--accent);">Note Title</label>
+                        <input type="text" id="note-title" placeholder="e.g., Python Advanced Guide" required style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);">
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom: 0.5rem; color: var(--accent);">Upload PDF Note</label>
+                        <input type="file" id="note-file" accept=".pdf" required style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);">
+                    </div>
+                    <button type="submit" class="btn">📤 Upload PDF Note</button>
+                </form>
+
+                <div style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--accent);">Current Study Notes</h3>
+                    <ul id="notes-list" style="list-style: none; padding: 0;">
+                        <li style="color: var(--text-muted);">Loading notes...</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function saveNote(e) {
+            e.preventDefault();
+            const title = document.getElementById('note-title').value;
+            const fileInput = document.getElementById('note-file');
+            
+            if (!fileInput.files[0]) return;
+
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('file', fileInput.files[0]);
+
+            try {
+                const res = await fetch('/cgi-bin/manage_notes.py', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.status === 'success') {
+                    alert('✅ ' + data.message);
+                    document.getElementById('note-form').reset();
+                    fetchNotes();
+                } else {
+                    alert('❌ Upload Failed: ' + data.message + (data.trace ? '\n\nCheck console for server log.' : ''));
+                    if (data.trace) console.error(data.trace);
+                }
+            } catch (err) {
+                alert('❌ Connection Error: Please check if the server is running and you are uploading a valid PDF.');
+                console.error(err);
+            }
+        }
+
+        async function fetchNotes() {
+            try {
+                const res = await fetch('/cgi-bin/manage_notes.py');
+                const data = await res.json();
+                const list = document.getElementById('notes-list');
+                if (data.status === 'success') {
+                    if (data.notes.length === 0) {
+                        list.innerHTML = '<li style="color: var(--text-muted);">No global notes added yet.</li>';
+                        return;
+                    }
+                    list.innerHTML = data.notes.map(n => `
+                        <li style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>${n.title}</strong></span>
+                            <a href="${n.url}" target="_blank" style="color: var(--accent); text-decoration: none;">View &rarr;</a>
+                        </li>
+                    `).join('');
+                }
+            } catch (e) {
+                document.getElementById('notes-list').innerHTML = '<li>Failed to load notes.</li>';
+            }
+        }
+    </script>
+
+    <footer>
+        <div class="dev-info">
+            <strong>Developer Options</strong> | Developed by <span>NITIN KUMAR</span> | Role: Full Stack Engineer | Email: <span>nitinkumarnitin3767@gmail.com</span> | Contact: <span>+91-8496843611</span> | Version: 1.0.0
+        </div>
+    </footer>
+
+    <script>
+        function logout() {
+            window.location.href = 'admin.html';
+        }
+
+        async function fetchAdminData() {
+            try {
+                const res = await fetch('/cgi-bin/admin_data.py');
+                const data = await res.json();
+                
+                if (data.status === 'success') {
+                    const users = data.users;
+                    document.getElementById('total-users').innerText = users.length;
+                    
+                    const tbody = document.getElementById('user-table-body');
+                    if (users.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No students registered yet.</td></tr>';
+                        return;
+                    }
+
+                    let html = '';
+                    users.forEach((u, index) => {
+                        html += `<tr class="student-row">
+                                    <td>${index + 1}</td>
+                                    <td class="student-name" style="font-weight: 600;">${u.name}</td>
+                                    <td>${u.email}</td>
+                                 </tr>`;
+                    });
+                    tbody.innerHTML = html;
+                }
+            } catch (e) {
+                document.getElementById('user-table-body').innerHTML = '<tr><td colspan="3" style="text-align: center; color: red;">Failed to load data.</td></tr>';
+            }
+        }
+
+        function filterStudents() {
+            const input = document.getElementById('search-input');
+            const filter = input.value.toLowerCase();
+            const rows = document.getElementsByClassName('student-row');
+
+            for (let i = 0; i < rows.length; i++) {
+                const nameCell = rows[i].getElementsByClassName('student-name')[0];
+                if (nameCell) {
+                    const name = nameCell.textContent || nameCell.innerText;
+                    if (name.toLowerCase().indexOf(filter) > -1) {
+                        rows[i].style.display = "";
+                    } else {
+                        rows[i].style.display = "none";
+                    }
+                }       
+            }
+        }
+
+        window.onload = () => {
+            fetchAdminData();
+            fetchFeedbackData();
+            fetchNotes();
+        };
+
+        async function fetchFeedbackData() {
+            try {
+                const res = await fetch('/cgi-bin/feedback_data.py');
+                const data = await res.json();
+                
+                const tbody = document.getElementById('feedback-table-body');
+                if (data.status === 'success') {
+                    const feedbacks = data.feedbacks;
+                    document.getElementById('total-feedback').innerText = feedbacks.length;
+                    
+                    if (!feedbacks || feedbacks.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No feedback received yet.</td></tr>';
+                        return;
+                    }
+
+                    let html = '';
+                    feedbacks.forEach(f => {
+                        html += `<tr>
+                                    <td style="font-weight: 600;">${f.name}</td>
+                                    <td><a href="mailto:${f.email}" style="color: var(--accent);">${f.email}</a></td>
+                                    <td>${f.message}</td>
+                                 </tr>`;
+                    });
+                    tbody.innerHTML = html;
+                }
+            } catch (e) {
+                document.getElementById('feedback-table-body').innerHTML = '<tr><td colspan="3" style="text-align: center; color: red;">Failed to load feedback.</td></tr>';
+            }
+        }
+    </script>
+</body>
+</html>

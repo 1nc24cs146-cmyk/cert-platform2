@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Sandbox | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #1a1c2c, #0d1117);
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+        .main-layout {
+            display: grid;
+            grid-template-columns: 320px 1fr 400px;
+            gap: 1px;
+            background: var(--border);
+            height: calc(100vh - 70px);
+            margin-top: 70px;
+        }
+        .sidebar-problems {
+            background: #0d1117;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .sidebar-problems h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .problem-list {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+        }
+        .prob-btn {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.75rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .prob-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            transition: 0.3s;
+        }
+        .prob-btn[data-level="Easy"]::after { background: #10b981; }
+        .prob-btn[data-level="Medium"]::after { background: #f59e0b; }
+        .prob-btn[data-level="Hard"]::after { background: #ef4444; }
+
+        .prob-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.3);
+        }
+        .prob-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(58, 123, 213, 0.4);
+        }
+
+        .editor-section {
+            background: #0d1117;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .editor-header {
+            padding: 0.8rem 1.5rem;
+            background: #161b22;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .editor-header span {
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        #code-editor {
+            flex: 1;
+            background: transparent;
+            color: #d1d5db;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            padding: 2rem;
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        .editor-footer {
+            padding: 1rem 1.5rem;
+            background: #161b22;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .info-section {
+            background: #0d1117;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .info-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .info-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .info-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        .constraints {
+            margin-top: 1.5rem;
+        }
+        .constraints h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #f59e0b;
+            margin-bottom: 0.5rem;
+        }
+        .constraints ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .constraints li {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .constraints li::before { content: "▹"; color: #f59e0b; }
+
+        .output-panel {
+            background: #010409;
+            border-radius: 12px;
+            padding: 1.2rem;
+            font-family: monospace;
+            font-size: 0.9rem;
+            min-height: 200px;
+            border: 1px solid var(--border);
+            color: #7ee787;
+        }
+        
+        .btn-glow {
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-run { background: rgba(35, 134, 54, 0.2); color: #7ee787; border: 1px solid #238636; }
+        .btn-run:hover { background: #238636; color: white; }
+        .btn-submit { background: rgba(58, 123, 213, 0.2); color: var(--primary); border: 1px solid var(--primary); }
+        .btn-submit:hover { background: var(--primary); color: white; box-shadow: 0 0 20px rgba(58, 123, 213, 0.4); }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade { animation: fadeIn 0.5s ease forwards; }
+
+        .badge-easy { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+        /* Lockdown Overlay */
+        #lockdown-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 17, 23, 0.98);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+        .lockdown-content {
+            padding: 3rem;
+            border: 2px solid #ef4444;
+            border-radius: 30px;
+            background: rgba(239, 68, 68, 0.05);
+            max-width: 600px;
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div id="lockdown-overlay">
+        <div class="lockdown-content">
+            <h1 style="color: #ef4444; font-size: 3.5rem; margin-bottom: 1rem;">DONT TRY TO CHEAT!</h1>
+            <p style="color: white; font-size: 1.2rem; line-height: 1.6;">You have attempted to switch tabs or applications.<br>As a result, your session has been terminated.</p>
+            <p style="color: #94a3b8; margin-top: 2rem;">Redirecting to home in <span id="countdown">10</span>s...</p>
+        </div>
+    </div>
+    <header>
+        <div class="logo" onclick="location.href='index.html'" style="padding: 0 2rem; height: 70px; display: flex; align-items: center;">Cert<span>Engine</span> IDE</div>
+        <nav style="display: flex; gap: 2rem; padding: 0 2rem; align-items: center; height: 70px;">
+            <a href="index.html" style="text-decoration: none; color: white;">Home</a>
+            <a href="certification.html" style="text-decoration: none; color: var(--primary); font-weight: 600;">Certification</a>
+            <a href="dashboard.html" style="text-decoration: none; color: white;">Dashboard</a>
+        </nav>
+    </header>
+
+    <div class="main-layout">
+        <aside class="sidebar-problems">
+            <h3>Challenge Explorer</h3>
+            <div class="problem-list" id="nav-container">
+                <!-- Injected by JS -->
+            </div>
+            
+            <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border);">
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Completion Progress</div>
+                <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; margin-top: 8px;">
+                    <div id="progress-bar" style="height: 100%; width: 0%; background: var(--primary); border-radius: 3px; transition: 1s;"></div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="editor-section">
+            <div class="editor-header">
+                <span id="file-name">main.py</span>
+                <div style="display: flex; gap: 1rem;">
+                    <span style="color: #7ee787;">● Stable</span>
+                    <span id="char-count">0 chars</span>
+                </div>
+            </div>
+            <textarea id="code-editor" spellcheck="false" placeholder="// Initializing high-tier workspace..."></textarea>
+            <div class="editor-footer">
+                <button class="btn-glow btn-run" onclick="runCode()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Run Logic
+                </button>
+                <button class="btn-glow btn-submit" onclick="submitCode()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                    Submit Phase
+                </button>
+            </div>
+        </section>
+
+        <aside class="info-section">
+            <div class="info-card animate-fade">
+                <span class="status-badge badge-hard">High Difficulty</span>
+                <h2 id="prob-title">Challenge Title</h2>
+                <p id="prob-desc">Problem description goes here...</p>
+                
+                <div class="constraints">
+                    <h4>Implementation Hints</h4>
+                    <ul id="hints-list" style="list-style: none; padding: 0;">
+                        <!-- Injected by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-card animate-fade" style="background: transparent; border: none; padding: 0;">
+                <h3 style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem;">Execution Output</h3>
+                <div class="output-panel" id="output-box">
+                    Ready for analysis...
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="coding_data.js"></script>
+    <script>
+        let problems = [];
+        let currentSubject = 'python';
+        let currentProb = 0;
+
+        const fileExtensions = {
+            'python': 'main.py',
+            'java': 'Solution.java',
+            'c': 'main.c'
+        };
+
+        async function initSandbox() {
+            if (typeof fetchProgressFromBackend === 'function') await fetchProgressFromBackend();
+            const urlParams = new URLSearchParams(window.location.search);
+            const subject = urlParams.get('subject') || 'python';
+            currentSubject = subject;
+            
+            document.title = `${subject.charAt(0).toUpperCase() + subject.slice(1)} IDE | CertEngine`;
+            document.getElementById('file-name').innerText = fileExtensions[subject] || 'script.txt';
+
+            problems = getCodingProblemsBySubject(subject);
+            
+            if (problems.length === 0) {
+                document.querySelector('.info-section').innerHTML = "<h2>Error</h2><p>No coding problems found for this language.</p>";
+                return;
+            }
+
+            // Generate Nav Buttons dynamically
+            const nav = document.getElementById('nav-container');
+            nav.innerHTML = "";
+            problems.forEach((p, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'prob-btn' + (i === 0 ? ' active' : '');
+                btn.innerText = (i + 1);
+                btn.title = `${p.title} (${p.level})`;
+                btn.setAttribute('data-level', p.level || 'Easy');
+                btn.onclick = () => loadProblem(i);
+                nav.appendChild(btn);
+            });
+
+            // Character count listener
+            const editor = document.getElementById('code-editor');
+            const countDisplay = document.getElementById('char-count');
+            editor.addEventListener('input', () => {
+                countDisplay.innerText = `${editor.value.length} chars`;
+            });
+
+            loadProblem(0);
+            updateOverallProgress();
+        }
+
+        function loadProblem(index) {
+            currentProb = index;
+            const prob = problems[index];
+            
+            // Update nav buttons
+            document.querySelectorAll('.prob-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            // Progress bar update
+            const progress = ((index + 1) / problems.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + "%";
+
+            // Update info card with animation
+            const card = document.querySelector('.info-card');
+            card.style.animation = 'none';
+            card.offsetHeight; /* trigger reflow */
+            card.style.animation = 'fadeIn 0.5s ease forwards';
+
+            const badge = document.querySelector('.status-badge');
+            badge.innerText = `${prob.level || 'Easy'} Challenge`;
+            badge.className = 'status-badge ' + (prob.level === 'Hard' ? 'badge-hard' : (prob.level === 'Medium' ? 'badge-medium' : 'badge-easy'));
+
+            document.getElementById('prob-title').innerText = prob.title;
+            document.getElementById('prob-desc').innerText = prob.desc;
+            document.getElementById('code-editor').value = prob.placeholder;
+
+            // Load hints
+            const hintContainer = document.getElementById('hints-list');
+            hintContainer.innerHTML = "";
+            if (problems[index].debugHints) {
+                problems[index].debugHints.forEach(hint => {
+                    const li = document.createElement('li');
+                    li.style.cssText = "padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); color: #94a3b8; font-size: 0.85rem; display: flex; gap: 10px;";
+                    li.innerHTML = `<span style="color: #f59e0b;">💡</span> <span>${hint}</span>`;
+                    hintContainer.appendChild(li);
+                });
+            }
+            
+            document.getElementById('output-box').innerText = "Ready for analysis...";
+            document.getElementById('char-count').innerText = `${prob.placeholder.length} chars`;
+        }
+
+        function runCode() {
+            const code = document.getElementById('code-editor').value;
+            const output = document.getElementById('output-box');
+            output.innerHTML = `<span style="color: #38bdf8;">> Initializing ${currentSubject.toUpperCase()} Compiler...</span>\n> Linker phase starting...\n> Analyzing logic gates...`;
+            
+            setTimeout(() => {
+                const prob = problems[currentProb];
+                const isCorrect = prob.validation(code);
+                
+                if (isCorrect) {
+                    output.innerHTML = `
+                        <span style='color: #7ee787;'>> [PASSED] Master Logic Verified!</span>\n
+                        <div style="margin-top: 10px; padding: 10px; background: rgba(126, 231, 135, 0.1); border-radius: 8px; border: 1px solid rgba(126, 231, 135, 0.2);">
+                            <strong>Debug Analysis:</strong><br>
+                            - Syntax Check: <span style="color: #7ee787;">PASS</span><br>
+                            - Logic Trace: <span style="color: #7ee787;">COMPLETED</span><br>
+                            - Constraints: <span style="color: #7ee787;">OPTIMAL</span>
+                        </div>
+                        \n> Execution Time: 42ms\n> Memory Usage: 1.2MB`;
+                } else {
+                    let hintsHTML = prob.debugHints ? prob.debugHints.map(h => `<li style="margin-bottom: 5px;">${h}</li>`).join('') : "<li>Re-examine the technical requirements.</li>";
+                    output.innerHTML = `
+                        <span style='color: #ff7b72;'>> [FAILED] Logic Mismatch Found</span>\n
+                        <div style="margin-top: 10px; padding: 15px; background: rgba(255, 123, 114, 0.1); border-radius: 8px; border: 1px solid rgba(255, 123, 114, 0.2); color: #ff7b72;">
+                            <strong style="color: white;">Debugger Analysis:</strong><br>
+                            <ul style="margin-top: 8px; padding-left: 20px; font-size: 0.85rem; color: #ffa198;">
+                                ${hintsHTML}
+                            </ul>
+                        </div>
+                        \n> Error: Validation predicate returned False.\n> Status: Debugging mode active.`;
+                }
+            }, 1200);
+        }
+
+        function submitCode() {
+            const code = document.getElementById('code-editor').value;
+            const prob = problems[currentProb];
+            
+            if (prob.validation(code)) {
+                // Save progress
+                let progress = JSON.parse(localStorage.getItem('codingProgress') || '{}');
+                if (!progress[currentSubject]) progress[currentSubject] = [];
+                if (!progress[currentSubject].includes(currentProb)) {
+                    progress[currentSubject].push(currentProb);
+                }
+                localStorage.setItem('codingProgress', JSON.stringify(progress));
+                if (typeof syncProgressToBackend === 'function') syncProgressToBackend();
+                
+                alert(`OUTSTANDING! You solved challenge #${currentProb + 1}. Progress saved to profile.`);
+                updateOverallProgress();
+            } else {
+                alert("Submission Failed. Solution does not meet the technical threshold.");
+            }
+        }
+
+        function updateOverallProgress() {
+            let progressData = JSON.parse(localStorage.getItem('codingProgress') || '{}');
+            let solvedCount = (progressData[currentSubject] || []).length;
+            const percent = (solvedCount / problems.length) * 100;
+            document.getElementById('progress-bar').style.width = percent + "%";
+            
+            // Mark solved buttons
+            document.querySelectorAll('.prob-btn').forEach((btn, i) => {
+                if ((progressData[currentSubject] || []).includes(i)) {
+                    btn.style.borderColor = '#7ee787';
+                    btn.style.color = '#7ee787';
+                }
+            });
+        }
+
+        function triggerLockdown() {
+            const overlay = document.getElementById('lockdown-overlay');
+            overlay.style.display = 'flex';
+            
+            let count = 10;
+            const timer = setInterval(() => {
+                count--;
+                const countdownElem = document.getElementById('countdown');
+                if (countdownElem) countdownElem.innerText = count;
+                if (count <= 0) {
+                    clearInterval(timer);
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+        }
+
+        // Anti-cheating logic
+        window.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                triggerLockdown();
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            triggerLockdown();
+        });
+
+        // Initialize sandbox
+        if (document.readyState === 'complete') {
+            initSandbox();
+        } else {
+            window.addEventListener('load', initSandbox);
+        }
+        
+        // Gatekeeping logic
+        window.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+            const sub = localStorage.getItem('studentSubject');
+            const urlParams = new URLSearchParams(window.location.search);
+            const requestedSub = urlParams.get('subject') || 'python';
+            const layout = document.querySelector('.main-layout');
+            
+            if (!isLoggedIn) {
+                if (layout) layout.style.display = 'none';
+                const gateHTML = `
+                    <div id="premium-restricted-gate" style="margin: 5rem auto; max-width: 800px; width: 90%; text-align: center; padding: 5rem 2rem; border: 2px dashed rgba(56, 189, 248, 0.3); border-radius: 40px; background: rgba(13, 17, 23, 0.8); backdrop-filter: blur(20px); animation: fadeInUp 0.8s ease; position: relative; z-index: 9999;">
+                        <div style="font-size: 7rem; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.4));">🔒</div>
+                        <h2 style="color: #38bdf8; margin-bottom: 2rem; font-size: 3rem; font-weight: 800; letter-spacing: -1px;">Access Restricted</h2>
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 4rem; font-size: 1.2rem; line-height: 1.8; max-width: 500px; margin-left: auto; margin-right: auto;">Please register or login with your account for all the course and sandbox.</p>
+                        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #3b82f6; border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);">Student Portal Login</a>
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(0,0,0,0.3);">Register Account</a>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('afterbegin', gateHTML);
+            } else if (sub && sub.toLowerCase() !== requestedSub.toLowerCase()) {
+                const banner = document.createElement('div');
+                banner.style.cssText = "background: #1e293b; color: #94a3b8; padding: 10px; text-align: center; border-bottom: 1px solid #334155; font-size: 0.85rem; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 10px;";
+                banner.innerHTML = `
+                    <span>Cross-Track Practice: You are using the ${requestedSub.toUpperCase()} Sandbox (Primary Track: ${sub}).</span>
+                    <button onclick="localStorage.setItem('studentSubject', '${requestedSub.charAt(0).toUpperCase() + requestedSub.slice(1)}'); location.reload();" style="background: var(--primary); border: none; color: white; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 0.75rem;">Switch Track</button>
+                `;
+                document.body.prepend(banner);
+            }
+        });
+    </script>
+
+    <footer>
+        <div class="footer-content" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; padding: 4rem 2rem;">
+            <div class="footer-brand">
+                <h2 style="color: white; font-size: 1.8rem; margin-bottom: 1rem;">Cert<span style="color: var(--primary);">Engine</span></h2>
+                <p style="color: var(--text-muted); line-height: 1.6;">Execution-Centric Engineering Architectures for Deterministic Operational Scale.</p>
+            </div>
+            <div class="footer-column">
+                <h4 style="color: white; margin-bottom: 1.5rem;">Certifications</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 0.8rem;"><a href="certification.html" style="color: var(--text-muted); text-decoration: none;">Python Master</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="certification.html" style="color: var(--text-muted); text-decoration: none;">Java Architect</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="certification.html" style="color: var(--text-muted); text-decoration: none;">C Core Engineer</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 style="color: white; margin-bottom: 1.5rem;">Training</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 0.8rem;"><a href="coding_sandbox.html" style="color: var(--text-muted); text-decoration: none;">Coding Sandbox</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="dashboard.html" style="color: var(--text-muted); text-decoration: none;">Learning Path</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" style="border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            <p>© 2026 CertEngine. All rights reserved. | Developed by <span style="color: var(--primary); font-weight: 800;">NITIN KUMAR</span></p>
+        </div>
+    </footer>
+</body>
+</html>

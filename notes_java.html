@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Master Certification Guide | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+    <style>
+        .notes-layout { display: flex; gap: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .sidebar { 
+            width: 280px; 
+            position: sticky; 
+            top: 100px; 
+            height: 85vh;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow-y: auto;
+        }
+        .sidebar h3 { font-size: 1rem; color: var(--accent); margin-bottom: 1rem; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 0.8rem; }
+        .sidebar a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: 0.3s; display: block; }
+        .sidebar a:hover { color: var(--primary); padding-left: 5px; }
+        
+        .content { flex: 1; }
+        .note-section { margin-bottom: 5rem; scroll-margin-top: 120px; padding: 3rem; }
+        .code-block { 
+            background: #0d1117; 
+            padding: 1.5rem; 
+            border-radius: 12px; 
+            border-left: 4px solid var(--primary);
+            font-family: 'Fira Code', monospace;
+            color: #38bdf8;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        h2 { color: var(--primary); margin-bottom: 1.5rem; font-size: 2.5rem; }
+        h3 { color: var(--secondary); margin-top: 2.5rem; border-left: 3px solid var(--primary); padding-left: 15px; margin-bottom: 1rem; }
+        p { line-height: 1.8; color: var(--text-muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+        .test-tip { color: #fbbf24; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 1rem; letter-spacing: 1px; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: rgba(255,255,255,0.02); border-radius: 12px; overflow: hidden; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+        
+        .lab-box { background: rgba(99, 102, 241, 0.05); border: 1px dashed var(--secondary); padding: 1.5rem; border-radius: 12px; margin-top: 2rem; }
+        .lab-box h4 { color: var(--secondary); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        
+        .key-points {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+        .key-points h4 { color: #10b981; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .key-points ul { list-style: none; padding: 0; }
+        .key-points li { margin-bottom: 0.5rem; color: #d1d5db; display: flex; align-items: flex-start; gap: 10px; }
+        .key-points li::before { content: "✔"; color: #10b981; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CertEngine Masterclass</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="certification.html">Certification</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logoutStudent()">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="notes-layout">
+            <aside class="sidebar">
+                <h3>Java Syllabus</h3>
+                <ul>
+                    <li><a href="#mod1">Module 1: Foundations</a></li>
+                    <li><a href="#mod2">Module 2: OOP & Methods</a></li>
+                    <li><a href="#mod3">Module 3: Collections API</a></li>
+                    <li><a href="#mod4">Module 4: Threads & Errors</a></li>
+                    <li><a href="#mod5">Module 5: Modern Features</a></li>
+                </ul>
+            </aside>
+
+            <div class="content">
+                <!-- MODULE 1 -->
+                <section id="mod1" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 1</span>
+                    <h2>Module 1: Foundations</h2>
+                    <p>Java is a strictly-typed, Object-Oriented language. Its primary philosophy is **"Write Once, Run Anywhere" (WORA)**, enabled by the Java Virtual Machine (JVM).</p>
+                    
+                    <h3>1.1 The JVM Architecture</h3>
+                    <p>When you compile Java code (<code>.java</code>), it turns into **Bytecode** (<code>.class</code>). The JVM interprets or compiles this bytecode into machine-specific instructions at runtime.</p>
+                    
+                    <h3>1.2 Variables & Primitive Data Types</h3>
+                    <p>Java requires explicit type declaration. Primitives are stored on the **Stack**, while objects are stored on the **Heap**.</p>
+                    <table>
+                        <thead>
+                            <tr><th>Type</th><th>Size</th><th>Default</th><th>Explanation</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>int</td><td>32-bit</td><td>0</td><td>Standard integer values.</td></tr>
+                            <tr><td>long</td><td>64-bit</td><td>0L</td><td>Large whole numbers.</td></tr>
+                            <tr><td>boolean</td><td>1-bit</td><td>false</td><td>Logical true/false.</td></tr>
+                            <tr><td>char</td><td>16-bit</td><td>\u0000</td><td>Unicode characters.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Scanner & Type Casting</h4>
+                        <div class="code-block">
+import java.util.Scanner;
+
+public class Foundations {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter your ID: ");
+        int id = sc.nextInt();
+        
+        // Implicit Casting (int to double)
+        double score = id * 1.5;
+        
+        // Explicit Casting (double to int)
+        int rounded = (int) score;
+        
+        System.out.println("Casted Score: " + rounded);
+    }
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 1: Key Highlights</h4>
+                        <ul>
+                            <li>Java bytecode (.class) makes the language platform-independent.</li>
+                            <li>The JVM manages memory automatically but requires explicit type declarations.</li>
+                            <li>Stack memory stores primitives; Heap memory stores objects and arrays.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 2 -->
+                <section id="mod2" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 2</span>
+                    <h2>Module 2: OOP & Methods</h2>
+                    <p>Object-Oriented Programming (OOP) is the core of Java. It relies on four main pillars: Encapsulation, Inheritance, Polymorphism, and Abstraction.</p>
+                    
+                    <h3>2.1 Encapsulation (Data Hiding)</h3>
+                    <p>Protecting data by making fields <code>private</code> and providing <code>public</code> getters and setters.</p>
+                    <div class="code-block">
+// Syntax
+public class User {
+    private String name; // Hidden
+    public String getName() { return name; }
+    public void setName(String n) { this.name = n; }
+}
+                    </div>
+
+                    <h3>2.2 Overloading vs Overriding</h3>
+                    <ul>
+                        <li><strong>Overloading:</strong> Same method name, different parameters (Compile-time).</li>
+                        <li><strong>Overriding:</strong> Redefining a parent method in a child class (Runtime).</li>
+                    </ul>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Polymorphism & Inheritance</h4>
+                        <div class="code-block">
+abstract class Shape {
+    abstract void draw(); // No body
+}
+
+class Circle extends Shape {
+    @Override
+    void draw() {
+        System.out.println("Drawing Circle...");
+    }
+}
+
+public class TestOOP {
+    public static void main(String[] args) {
+        Shape s = new Circle(); // Upcasting
+        s.draw(); // Calls Circle's draw
+    }
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 2: Key Highlights</h4>
+                        <ul>
+                            <li>Encapsulation is achieved by making fields private and using public getters/setters.</li>
+                            <li>A class can only <code>extend</code> one parent class but can <code>implement</code> multiple interfaces.</li>
+                            <li>Polymorphism allows a parent reference to point to a child object.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 3 -->
+                <section id="mod3" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 3</span>
+                    <h2>Module 3: Collections API</h2>
+                    <p>The Collections Framework provides pre-built data structures. All collections are in the <code>java.util</code> package.</p>
+                    
+                    <h3>3.1 List Interface (ArrayList vs LinkedList)</h3>
+                    <p><strong>ArrayList</strong> uses a dynamic array (fast random access). <strong>LinkedList</strong> uses nodes (fast insertions/deletions).</p>
+                    <div class="code-block">
+// Syntax
+List<String> list = new ArrayList<>();
+list.add("Java");
+list.get(0); // "Java"
+                    </div>
+
+                    <h3>3.2 Map Interface (HashMap)</h3>
+                    <p>Stores data in **Key-Value** pairs. Keys must be unique.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: HashMap & Iterator</h4>
+                        <div class="code-block">
+import java.util.*;
+
+public class CollectionPro {
+    public static void main(String[] args) {
+        HashMap<Integer, String> map = new HashMap<>();
+        map.put(101, "Nitin");
+        map.put(102, "AI Assistant");
+
+        for(Map.Entry m : map.entrySet()){    
+            System.out.println(m.getKey() + " " + m.getValue());    
+        }
+    }
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 3: Key Highlights</h4>
+                        <ul>
+                            <li>ArrayList provides O(1) random access but O(n) for middle insertions.</li>
+                            <li>HashSet stores unique elements; TreeSet stores them in a sorted order.</li>
+                            <li>HashMap uses key-value pairs and allows one null key and multiple null values.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 4 -->
+                <section id="mod4" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 4</span>
+                    <h2>Module 4: Threads & Errors</h2>
+                    <p>Multi-threaded programs can perform multiple tasks simultaneously. Exception handling ensures the program doesn't crash on errors.</p>
+                    
+                    <h3>4.1 Thread Life Cycle</h3>
+                    <p>Threads can be in states: **New, Runnable, Running, Blocked, or Terminated**.</p>
+                    <div class="code-block">
+// Syntax 1: Extend Thread
+class MyThread extends Thread { public void run() { ... } }
+
+// Syntax 2: Implement Runnable (Preferred)
+class MyTask implements Runnable { public void run() { ... } }
+                    </div>
+
+                    <h3>4.2 Try-Catch-Finally</h3>
+                    <p>The <code>finally</code> block executes regardless of whether an exception occurred or was caught.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Exception Handling & Multi-threading</h4>
+                        <div class="code-block">
+public class ThreadEx {
+    public static void main(String[] args) {
+        Thread t1 = new Thread(() -> {
+            try {
+                System.out.println("Thread Running...");
+                int result = 10 / 0; // Exception!
+            } catch (ArithmeticException e) {
+                System.err.println("Math Error: " + e.getMessage());
+            } finally {
+                System.out.println("Cleanup Complete.");
+            }
+        });
+        t1.start();
+    }
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 4: Key Highlights</h4>
+                        <ul>
+                            <li>Implementing <code>Runnable</code> is preferred over extending <code>Thread</code> for better flexibility.</li>
+                            <li>The <code>synchronized</code> keyword prevents thread interference and memory consistency errors.</li>
+                            <li>The <code>finally</code> block is guaranteed to run, making it ideal for resource cleanup.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 5 -->
+                <section id="mod5" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 5</span>
+                    <h2>Module 5: Modern Features (Java 8+)</h2>
+                    <p>Modern Java introduced functional programming concepts like Lambdas and Streams.</p>
+                    
+                    <h3>5.1 Lambda Expressions</h3>
+                    <p>A concise way to represent a functional interface (interface with one method).</p>
+                    <div class="code-block">
+// Syntax: (parameters) -> { body }
+(a, b) -> a + b;
+                    </div>
+
+                    <h3>5.2 Stream API</h3>
+                    <p>Used to process sequences of elements. Common operations: <code>filter</code>, <code>map</code>, <code>reduce</code>, <code>collect</code>.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Streams & Optional</h4>
+                        <div class="code-block">
+import java.util.*;
+import java.util.stream.*;
+
+public class ModernJava {
+    public static void main(String[] args) {
+        List<Integer> nums = Arrays.asList(1, 2, 3, 4, 5, 6);
+        
+        List<Integer> result = nums.stream()
+            .filter(n -> n % 2 == 0) // Keep evens
+            .map(n -> n * n)         // Square them
+            .collect(Collectors.toList());
+
+        System.out.println("Result: " + result);
+    }
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 5: Key Highlights</h4>
+                        <ul>
+                            <li>Lambda expressions reduce boilerplate code for functional interfaces.</li>
+                            <li>Streams allow for functional-style operations on collections (filter, map, reduce).</li>
+                            <li><code>Optional</code> prevents <code>NullPointerException</code> by providing a container for nullable values.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <a href="test.html?subject=java" class="btn" style="max-width: 400px; text-decoration: none; display: inline-block; padding: 1.5rem; font-size: 1.3rem; background: linear-gradient(to right, #f59e0b, #d97706);">🚀 Attempt Java Master Test</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+            const sub = localStorage.getItem('studentSubject');
+            const layout = document.querySelector('.notes-layout');
+            
+            if (!isLoggedIn) {
+                if (layout) layout.style.display = 'none';
+                
+                const gateHTML = `
+                    <div id="premium-restricted-gate" style="margin: 5rem auto; max-width: 800px; width: 90%; text-align: center; padding: 5rem 2rem; border: 2px dashed rgba(56, 189, 248, 0.3); border-radius: 40px; background: rgba(13, 17, 23, 0.8); backdrop-filter: blur(20px); animation: fadeInUp 0.8s ease;">
+                        <div style="font-size: 7rem; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.4));">🔒</div>
+                        <h2 style="color: #38bdf8; margin-bottom: 2rem; font-size: 3rem; font-weight: 800; letter-spacing: -1px;">Access Restricted</h2>
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 4rem; font-size: 1.2rem; line-height: 1.8; max-width: 500px; margin-left: auto; margin-right: auto;">Please register or login with your account for all the course and sandbox.</p>
+                        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #3b82f6; border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);">Student Portal Login</a>
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(0,0,0,0.3);">Register Account</a>
+                        </div>
+                    </div>
+                `;
+                document.querySelector('main').insertAdjacentHTML('afterbegin', gateHTML);
+            } else if (sub && sub !== 'Java') {
+                const banner = document.createElement('div');
+                banner.innerHTML = `
+                    <div style="background: rgba(245, 158, 11, 0.1); border-bottom: 1px solid rgba(245, 158, 11, 0.3); padding: 1rem; text-align: center; color: #f59e0b; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 15px;">
+                        <span>⚠️ You are currently viewing the Java track as a secondary course (Primary: ${sub}).</span>
+                        <button onclick="localStorage.setItem('studentSubject', 'Java'); location.reload();" style="background: #f59e0b; border: none; color: white; padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 800;">Switch to Java Primary</button>
+                    </div>
+                `;
+                document.body.prepend(banner);
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

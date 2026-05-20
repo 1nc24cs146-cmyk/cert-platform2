@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Certification Platform</title>
+    <link rel="stylesheet" href="style.css?v=1.2">
+</head>
+<body>
+    <nav>
+        <div class="logo">CertEngine</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="certification.html">Engineering Courses</a>
+            <a href="login.html">Portal Access</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <h1>Master Engineering Architectures</h1>
+            <p>Access high-tier engineering courses in Python, Java, and C. Professional certification for the next generation of engineers.</p>
+        </div>
+
+        <div class="subjects-grid" style="margin-bottom: 3rem; padding: 0 2rem;">
+            <div class="glass-card subject-card" onclick="checkLogin('coding_sandbox.html')" style="cursor: pointer; text-align: center; border-color: rgba(0, 210, 255, 0.3); background: rgba(0, 210, 255, 0.05);">
+                <div style="font-size: 3rem; margin-bottom: 1rem; filter: drop-shadow(0 0 10px #00d2ff);">👨‍💻</div>
+                <h3 style="color: #00d2ff; font-size: 1.5rem; margin-bottom: 0.5rem;">Coding Sandbox</h3>
+                <p style="color: rgba(255,255,255,0.7); line-height: 1.6; font-size: 0.9rem;">Write, test, and validate your code in real-time with our smart compiler.</p>
+                <div style="margin-top: 1rem; color: #00d2ff; font-weight: 700; font-size: 0.9rem;">Start Coding ➔</div>
+            </div>
+        </div>
+
+        <div class="subjects-grid">
+            <div class="glass-card subject-card">
+                <h3>Python Certification</h3>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 2rem;">Master dynamic typing, data structures, and algorithms in Python.</p>
+                <div style="text-align: center;">
+                    <a href="javascript:void(0)" onclick="checkLogin('certification.html')" class="btn" style="text-decoration:none; padding: 1.2rem; display: block; background: #3b82f6; border-radius: 18px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);">Python Certification</a>
+                </div>
+            </div>
+            <div class="glass-card subject-card">
+                <h3>Java Certification</h3>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 2rem;">Deep dive into OOP, JVM architecture, and enterprise Java.</p>
+                <div style="text-align: center;">
+                    <a href="javascript:void(0)" onclick="checkLogin('certification.html')" class="btn" style="text-decoration:none; padding: 1.2rem; display: block; background: #f59e0b; border-radius: 18px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);">Java Certification</a>
+                </div>
+            </div>
+            <div class="glass-card subject-card">
+                <h3>C Certification</h3>
+                <p style="color: rgba(255,255,255,0.6); margin-bottom: 2rem;">Understand memory management, pointers, and system-level programming.</p>
+                <div style="text-align: center;">
+                    <a href="javascript:void(0)" onclick="checkLogin('certification.html')" class="btn" style="text-decoration:none; padding: 1.2rem; display: block; background: #10b981; border-radius: 18px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);">C Language Certification</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 6rem 2rem; padding: 4rem 2rem; background: rgba(255,255,255,0.02); border-radius: 40px; border: 1px solid rgba(255,255,255,0.05);">
+            <h2 style="font-size: 3rem; font-weight: 800; color: white; margin-bottom: 1rem; letter-spacing: -1px;">Master Logic Sandbox</h2>
+            <p style="color: rgba(255,255,255,0.6); font-size: 1.2rem; max-width: 800px; margin: 0 auto 3rem auto; line-height: 1.6;">Access all 75 high-difficulty programming challenges (25 per language) in our smart sandbox environment.</p>
+            
+            <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                <a href="javascript:void(0)" onclick="checkLogin('coding_sandbox.html?subject=python')" class="btn" style="min-width: 280px; padding: 1.5rem; background: #3b82f6; border-radius: 18px; font-size: 1.3rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 40px rgba(59, 130, 246, 0.4); transition: transform 0.3s ease;">Python Sandbox</a>
+                <a href="javascript:void(0)" onclick="checkLogin('coding_sandbox.html?subject=java')" class="btn" style="min-width: 280px; padding: 1.5rem; background: #f59e0b; border-radius: 18px; font-size: 1.3rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 40px rgba(245, 158, 11, 0.4); transition: transform 0.3s ease;">Java Sandbox</a>
+                <a href="javascript:void(0)" onclick="checkLogin('coding_sandbox.html?subject=c')" class="btn" style="min-width: 280px; padding: 1.5rem; background: #10b981; border-radius: 18px; font-size: 1.3rem; font-weight: 700; text-decoration: none; box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4); transition: transform 0.3s ease;">C Sandbox</a>
+            </div>
+        </div>
+
+        <script>
+            function checkLogin(target) {
+                const isLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+                
+                if (!isLoggedIn) {
+                    const existing = document.getElementById('home-restricted-gate');
+                    if (existing) existing.remove();
+
+                    const gateHTML = `
+                        <div id="home-restricted-gate" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 7, 10, 0.95); z-index: 5000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); animation: fadeIn 0.4s ease;">
+                            <div class="glass-card" style="max-width: 650px; width: 90%; text-align: center; padding: 4rem 2rem; border: 2px dashed rgba(56, 189, 248, 0.3); border-radius: 30px; background: rgba(13, 17, 23, 0.8); position: relative;">
+                                <button onclick="this.closest('#home-restricted-gate').remove()" style="position: absolute; top: 20px; right: 20px; background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 2rem;">&times;</button>
+                                <div style="font-size: 6rem; margin-bottom: 2rem;">🔒</div>
+                                <h2 style="color: #38bdf8; margin-bottom: 1.5rem; font-size: 2.8rem; font-weight: 800;">Access Restricted</h2>
+                                <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 3rem; font-size: 1.1rem; line-height: 1.6;">Please register or login with your account for all the course and sandbox.</p>
+                                <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                                    <a href="login.html" class="btn" style="min-width: 220px; padding: 1.2rem; text-decoration: none; background: #3b82f6;">Student Login</a>
+                                    <a href="login.html" class="btn" style="min-width: 220px; padding: 1.2rem; text-decoration: none; background: #0f172a; border: 1px solid rgba(255,255,255,0.1);">Register Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    document.body.insertAdjacentHTML('beforeend', gateHTML);
+                } else if (target) {
+                    window.location.href = target;
+                }
+            }
+            
+            if (!document.getElementById('gate-animations')) {
+                const style = document.createElement('style');
+                style.id = 'gate-animations';
+                style.innerHTML = `
+                    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+                    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+                `;
+                document.head.appendChild(style);
+            }
+        </script>
+
+        <!-- Platform Guide Section -->
+        <div class="glass-card" style="margin: 4rem 2rem; padding: 3rem; border-radius: 24px; background: rgba(255,255,255,0.02); border: 1px solid var(--border);">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 2.5rem; font-size: 2.2rem;">🚀 How to Use CertEngine</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                
+                <div style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 16px; border-left: 4px solid var(--primary);">
+                    <h4 style="color: white; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;">🛡️ Certification Hub</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Your central command center. Access all language tracks (Python, Java, C) and select between reading notes, taking tests, or entering the coding sandbox.</p>
+                </div>
+
+                <div style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 16px; border-left: 4px solid #f59e0b;">
+                    <h4 style="color: white; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;">📖 Master Study Notes</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">In-depth theoretical guides for each module. Includes detailed syntax, logic explanations, full example programs, and key highlights for rapid revision.</p>
+                </div>
+
+                <div style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 16px; border-left: 4px solid #8b5cf6;">
+                    <h4 style="color: white; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;">🎓 Certification MCQ Tests</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">50-question randomized exams per language. Tests your theoretical mastery with instant grading and an anti-cheat environment to ensure integrity.</p>
+                </div>
+
+                <div style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 16px; border-left: 4px solid #10b981;">
+                    <h4 style="color: white; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;">💻 High-Difficulty Sandbox</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">25 unique coding challenges per language. Use our professional IDE-like interface to write code, validate logic, and solve complex algorithms.</p>
+                </div>
+
+                <div style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-radius: 16px; border-left: 4px solid #3a7bd5;">
+                    <h4 style="color: white; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;">📊 Student Dashboard</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">Track your enrollments and progress. Access language-specific materials directly and monitor your path toward becoming a certified Master Engineer.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>Cert<span>Engine</span></h2>
+                <p>Execution-Centric Engineering Architectures for Deterministic Operational Scale. High-tier certification platform for the next generation of engineers.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Certifications</h4>
+                <ul>
+                    <li><a href="certification.html">Python Master</a></li>
+                    <li><a href="certification.html">Java Architect</a></li>
+                    <li><a href="certification.html">C Core Engineer</a></li>
+                    <li><a href="certification.html">AI Specialist</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Training</h4>
+                <ul>
+                    <li><a href="coding_sandbox.html">Coding Sandbox</a></li>
+                    <li><a href="dashboard.html">Learning Path</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:nitinkumarnitin3767@gmail.com">nitinkumarnitin3767@gmail.com</a></li>
+                    <li><a href="#">Book a Consultation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <strong>Developer Options</strong> | Developed by <span>NITIN KUMAR</span> | Role: Full Stack Engineer | Email: <span>nitinkumarnitin3767@gmail.com</span> | Version: 1.0.0
+        </div>
+    </footer>
+
+    <script src="script.js?v=1.2"></script>
+</body>
+</html>

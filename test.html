@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certification Test | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+    <style>
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .module-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+        .module-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        .question-block {
+            margin-bottom: 1.5rem;
+        }
+        .question-block p {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+        .option-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .option-label:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+        .option-label input {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+        #result-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 2rem;
+            display: none;
+        }
+        .pass { color: #10b981; }
+        .fail { color: #ef4444; }
+        
+        .toast-popup {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .toast-popup.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Lockdown Overlay */
+        #lockdown-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 17, 23, 0.98);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+        .lockdown-content {
+            padding: 3rem;
+            border: 2px solid #ef4444;
+            border-radius: 30px;
+            background: rgba(239, 68, 68, 0.05);
+            max-width: 600px;
+            animation: shake 0.5s ease-in-out;
+            font-family: 'Outfit', sans-serif;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div id="lockdown-overlay">
+        <div class="lockdown-content">
+            <h1 style="color: #ef4444; font-size: 3.5rem; margin-bottom: 1rem;">DONT TRY TO CHEAT!</h1>
+            <p style="color: white; font-size: 1.2rem; line-height: 1.6;">You have attempted to switch tabs or applications.<br>Your certification test has been cancelled.</p>
+            <p style="color: #94a3b8; margin-top: 2rem;">Redirecting to home in <span id="countdown">10</span>s...</p>
+        </div>
+    </div>
+    <nav>
+        <div class="logo">CertEngine Certification</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="certification.html">Certification</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logoutStudent()">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero" style="margin-bottom: 2rem;">
+            <h2 id="test-title">Master Certification Test</h2>
+            <p>5 Modules | 50 Questions | MCQ Format</p>
+        </div>
+
+        <div class="test-container" id="test-form">
+            <!-- Questions will be injected here via JS -->
+        </div>
+
+        <div class="test-container" style="text-align: center; margin-bottom: 4rem;">
+            <button class="btn" style="max-width: 200px;" onclick="submitTest()">Submit Test</button>
+            <div id="result-display"></div>
+        </div>
+    </main>
+
+    <!-- Popup Element -->
+    <div id="toast-popup" class="toast-popup">Option Saved!</div>
+
+    <footer>
+        <div class="dev-info">
+            <strong>Developer Options</strong> | Developed by <span>NITIN KUMAR</span> | Role: Full Stack Engineer | Email: <span>nitinkumarnitin3767@gmail.com</span> | Contact: <span>+91-8496843611</span> | Version: 1.0.0
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="test_data.js"></script>
+    <script>
+        let currentSubject = 'python'; // default
+        let currentTests = [];
+
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex != 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function loadTest() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const subject = urlParams.get('subject');
+            if (subject) currentSubject = subject;
+
+            const titleMap = {
+                'python': 'Python Certification Test',
+                'java': 'Java Certification Test',
+                'c': 'C Language Certification Test'
+            };
+            document.getElementById('test-title').innerText = titleMap[currentSubject] || 'Certification Test';
+
+            let rawTests = getTestsBySubject(currentSubject);
+            
+            if (rawTests.length === 0) {
+                document.getElementById('test-form').innerHTML = '<p>No test data found for this subject.</p>';
+                return;
+            }
+
+            // Deep clone and shuffle questions so they don't repeat the same pattern
+            currentTests = JSON.parse(JSON.stringify(rawTests));
+            currentTests.forEach(mod => {
+                shuffle(mod.questions);
+            });
+
+            const container = document.getElementById('test-form');
+            let html = '';
+
+            currentTests.forEach((mod, modIdx) => {
+                html += `<div class="module-section">
+                            <h3>${mod.moduleName}</h3>`;
+                
+                const colors = [
+                    'linear-gradient(to right, #3b82f6, #2563eb)',
+                    'linear-gradient(to right, #10b981, #059669)',
+                    'linear-gradient(to right, #8b5cf6, #7c3aed)',
+                    'linear-gradient(to right, #ec4899, #db2777)',
+                    'linear-gradient(to right, #f59e0b, #d97706)',
+                    'linear-gradient(to right, #06b6d4, #0891b2)'
+                ];
+                
+                mod.questions.forEach((q, qIdx) => {
+                    html += `<div class="question-block">
+                                <p>${q.q}</p>`;
+                    q.options.forEach((opt, optIdx) => {
+                        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                        html += `<label class="option-label" style="background: ${randomColor};" onclick="triggerPopup()">
+                                    <input type="radio" name="q_${modIdx}_${qIdx}" value="${optIdx}"> ${opt}
+                                 </label>`;
+                    });
+                    html += `</div>`;
+                });
+                
+                html += `</div>`;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function submitTest() {
+            let score = 0;
+            let total = 0;
+
+            currentTests.forEach((mod, modIdx) => {
+                mod.questions.forEach((q, qIdx) => {
+                    total++;
+                    const selected = document.querySelector(`input[name="q_${modIdx}_${qIdx}"]:checked`);
+                    if (selected && parseInt(selected.value) === q.ans) {
+                        score++;
+                    }
+                });
+            });
+
+            const resultDiv = document.getElementById('result-display');
+            resultDiv.style.display = 'block';
+            
+            const percentage = (score / total) * 100;
+            
+            // Save progress for analytics
+            let testScores = JSON.parse(localStorage.getItem('testScores') || '[]');
+            testScores.push(percentage);
+            localStorage.setItem('testScores', JSON.stringify(testScores));
+
+            if (percentage >= 70) {
+                let sName = localStorage.getItem('studentName');
+                let sEmail = localStorage.getItem('studentEmail');
+                
+                if (!sName || !sEmail) {
+                    sName = prompt("Congratulations! You passed. Please enter your Full Name for the Certificate:") || "Student";
+                    sEmail = prompt("Please enter your Registered Email:") || "student@example.com";
+                }
+                
+                resultDiv.innerHTML = `You Scored ${score}/${total} (${percentage}%). <br><span class="pass" style="display:block; margin-bottom: 2rem;">Congratulations! You Passed the ${currentSubject.toUpperCase()} Certification.</span>`;
+                
+                // Certificate Generation
+                const certHtml = `
+                <div style="background: white; color: #1e293b; padding: 3rem; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.1), inset 0 0 0 10px var(--primary); text-align: center; max-width: 700px; margin: 0 auto; position: relative; overflow: hidden; transform-style: preserve-3d; transform: perspective(1000px) rotateX(5deg);">
+                    <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%); z-index: 0;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <h1 style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary); font-family: serif; letter-spacing: 2px;">CERTIFICATE</h1>
+                        <h3 style="font-size: 1.5rem; font-weight: 300; margin-bottom: 2rem; color: #64748b;">OF COMPLETION</h3>
+                        <p style="margin-bottom: 1rem;">This is to certify that</p>
+                        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 0.5rem; color: #0f172a;">${sName}</h2>
+                        <p style="margin-bottom: 2rem;">(${sEmail})</p>
+                        <p style="margin-bottom: 1rem;">has successfully completed the</p>
+                        <h3 style="font-size: 1.8rem; margin-bottom: 3rem; color: var(--accent);">${currentSubject.toUpperCase()} Certification Exam</h3>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2rem;">
+                            <div style="text-align: left;">
+                                <p style="border-top: 1px solid #cbd5e1; padding-top: 0.5rem; width: 150px; text-align: center;">Date</p>
+                                <p style="font-weight: 600;">${new Date().toLocaleDateString()}</p>
+                            </div>
+                            <div style="text-align: right;">
+                                <p style="font-family: 'Brush Script MT', cursive; font-size: 2rem; color: var(--primary);">CertEngine</p>
+                                <p style="border-top: 1px solid #cbd5e1; padding-top: 0.5rem; width: 150px; text-align: center;">Authorized Signature</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: 2rem; max-width: 250px;" onclick="window.print()">Print Certificate</button>
+                `;
+                resultDiv.innerHTML += certHtml;
+                
+            } else {
+                resultDiv.innerHTML = `You Scored ${score}/${total} (${percentage}%). <br><span class="fail">Keep Practicing! You did not meet the 70% passing criteria.</span>`;
+            }
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        let toastTimeout;
+        function triggerPopup() {
+            const toast = document.getElementById('toast-popup');
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1500);
+        }
+
+        function triggerLockdown() {
+            const overlay = document.getElementById('lockdown-overlay');
+            if (!overlay) return;
+            overlay.style.display = 'flex';
+            
+            let count = 10;
+            const timer = setInterval(() => {
+                count--;
+                const countdownElem = document.getElementById('countdown');
+                if (countdownElem) countdownElem.innerText = count;
+                if (count <= 0) {
+                    clearInterval(timer);
+                    window.location.href = 'index.html';
+                }
+            }, 1000);
+        }
+
+        // Anti-cheating logic
+        window.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                triggerLockdown();
+            }
+        });
+
+        window.addEventListener('blur', () => {
+            triggerLockdown();
+        });
+
+        // Initialize test
+        if (document.readyState === 'complete') {
+            loadTest();
+        } else {
+            window.addEventListener('load', loadTest);
+        }
+    </script>
+</body>
+</html>

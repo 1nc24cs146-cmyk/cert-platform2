@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Analytics | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background: #05070a;
+            color: white;
+        }
+        .analytics-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .stat-card {
+            background: rgba(13, 17, 23, 0.6);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .stat-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.1);
+        }
+        .full-width { grid-column: 1 / -1; }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .chart-header h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .chart-header .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .progress-circle-container {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            padding: 1rem 0;
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .activity-feed {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .activity-item {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo" onclick="location.href='index.html'" style="cursor:pointer">Cert<span>Engine</span> Analytics</div>
+        <div class="links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="certification.html">Certifications</a>
+            <a href="#" class="active">Progress</a>
+            <a href="#" onclick="logoutStudent()">Logout</a>
+        </div>
+    </nav>
+
+    <main style="padding: 0;">
+        <div class="hero" style="margin-bottom: 0; padding-top: 4rem;">
+            <h1>Operational Insight</h1>
+            <p>Real-time telemetry of your learning trajectory and cognitive performance.</p>
+        </div>
+
+        <div class="analytics-container">
+            <!-- Overall Stats -->
+            <div class="stat-card full-width animate-fade" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center;">
+                <div>
+                    <div class="stat-value" id="val-total-solved">0</div>
+                    <div class="stat-label">Problems Solved</div>
+                </div>
+                <div>
+                    <div class="stat-value" id="val-avg-score">0%</div>
+                    <div class="stat-label">MCQ Avg. Score</div>
+                </div>
+                <div>
+                    <div class="stat-value" id="val-hours">12.4</div>
+                    <div class="stat-label">Focus Hours</div>
+                </div>
+                <div>
+                    <div class="stat-value" id="val-rank">#42</div>
+                    <div class="stat-label">Global Rank</div>
+                </div>
+            </div>
+
+            <!-- Learning Velocity -->
+            <div class="stat-card">
+                <div class="chart-header">
+                    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Learning Velocity</h3>
+                    <span class="badge">Last 7 Days</span>
+                </div>
+                <canvas id="velocityChart"></canvas>
+            </div>
+
+            <!-- Subject Mastery -->
+            <div class="stat-card">
+                <div class="chart-header">
+                    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Subject Mastery</h3>
+                    <span class="badge">All Time</span>
+                </div>
+                <canvas id="masteryChart"></canvas>
+            </div>
+
+            <!-- Coding vs MCQ -->
+            <div class="stat-card">
+                <div class="chart-header">
+                    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Activity Distribution</h3>
+                </div>
+                <canvas id="distributionChart"></canvas>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="stat-card">
+                <div class="chart-header">
+                    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg> Recent Missions</h3>
+                </div>
+                <div class="activity-feed" id="activity-feed">
+                    <div class="activity-item">
+                        <div class="activity-icon">✓</div>
+                        <div>
+                            <div style="font-weight: 600;">Dijkstra's Algorithm Solved</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Python | 12 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">!</div>
+                        <div>
+                            <div style="font-weight: 600;">MCQ Test: Java Basics</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Score: 85% | 2 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>Cert<span>Engine</span></h2>
+                <p>Execution-Centric Engineering Architectures for Deterministic Operational Scale. High-tier certification platform for the next generation of engineers.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Certifications</h4>
+                <ul>
+                    <li><a href="certification.html">Python Master</a></li>
+                    <li><a href="certification.html">Java Architect</a></li>
+                    <li><a href="certification.html">C Core Engineer</a></li>
+                    <li><a href="certification.html">AI Specialist</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Training</h4>
+                <ul>
+                    <li><a href="coding_sandbox.html">Coding Sandbox</a></li>
+                    <li><a href="video_lessons.html">Video Academy</a></li>
+                    <li><a href="dashboard.html">Learning Path</a></li>
+                    <li><a href="progress_dashboard.html">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:nitinkumarnitin3767@gmail.com">nitinkumarnitin3767@gmail.com</a></li>
+                    <li><a href="tel:+91-8496843611">+91-8496843611</a></li>
+                    <li><a href="#">Book a Consultation</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CertEngine. All rights reserved. | Developed by <span>NITIN KUMAR</span></p>
+            <p>Built for real-world results</p>
+        </div>
+    </footer>
+
+    <script>
+        function loadStats() {
+            const codingProgress = JSON.parse(localStorage.getItem('codingProgress') || '{}');
+            const testScores = JSON.parse(localStorage.getItem('testScores') || '[]');
+            
+            let totalSolved = 0;
+            Object.values(codingProgress).forEach(arr => totalSolved += arr.length);
+            document.getElementById('val-total-solved').innerText = totalSolved;
+
+            if (testScores.length > 0) {
+                const avg = testScores.reduce((a, b) => a + b, 0) / testScores.length;
+                document.getElementById('val-avg-score').innerText = Math.round(avg) + "%";
+            }
+
+            initCharts(codingProgress);
+        }
+
+        function initCharts(progress) {
+            // Velocity Chart
+            new Chart(document.getElementById('velocityChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Tasks Completed',
+                        data: [2, 5, 3, 8, 4, 10, 7],
+                        borderColor: '#38bdf8',
+                        backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Mastery Chart (Radar)
+            new Chart(document.getElementById('masteryChart'), {
+                type: 'radar',
+                data: {
+                    labels: ['Python', 'Java', 'C', 'Logic', 'Memory', 'Speed'],
+                    datasets: [{
+                        label: 'Skill Level',
+                        data: [
+                            (progress['python'] || []).length * 4,
+                            (progress['java'] || []).length * 4,
+                            (progress['c'] || []).length * 4,
+                            75, 60, 85
+                        ],
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)'
+                    }]
+                },
+                options: {
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255,255,255,0.1)' },
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            pointLabels: { color: '#94a3b8' },
+                            ticks: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // Distribution Chart (Doughnut)
+            new Chart(document.getElementById('distributionChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Coding', 'MCQ', 'Notes'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: ['#38bdf8', '#6366f1', '#10b981'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    cutout: '70%',
+                    plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } }
+                }
+            });
+        }
+
+        window.onload = loadStats;
+
+        function logoutStudent() {
+            localStorage.removeItem('studentLoggedIn');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

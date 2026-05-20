@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Master Certification Guide | CertEngine</title>
+    <link rel="stylesheet" href="style.css?v=1.1">
+    <style>
+        .notes-layout { display: flex; gap: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .sidebar { 
+            width: 280px; 
+            position: sticky; 
+            top: 100px; 
+            height: 85vh;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow-y: auto;
+        }
+        .sidebar h3 { font-size: 1rem; color: var(--accent); margin-bottom: 1rem; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 0.8rem; }
+        .sidebar a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: 0.3s; display: block; }
+        .sidebar a:hover { color: var(--primary); padding-left: 5px; }
+        
+        .content { flex: 1; }
+        .note-section { margin-bottom: 5rem; scroll-margin-top: 120px; padding: 3rem; }
+        .code-block { 
+            background: #0d1117; 
+            padding: 1.5rem; 
+            border-radius: 12px; 
+            border-left: 4px solid var(--primary);
+            font-family: 'Fira Code', monospace;
+            color: #38bdf8;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            line-height: 1.6;
+            white-space: pre;
+        }
+        h2 { color: var(--primary); margin-bottom: 1.5rem; font-size: 2.5rem; }
+        h3 { color: var(--secondary); margin-top: 2.5rem; border-left: 3px solid var(--primary); padding-left: 15px; margin-bottom: 1rem; }
+        p { line-height: 1.8; color: var(--text-muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+        .test-tip { color: #fbbf24; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 1rem; letter-spacing: 1px; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; background: rgba(255,255,255,0.02); border-radius: 12px; overflow: hidden; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(56, 189, 248, 0.1); color: var(--primary); }
+        
+        .lab-box { background: rgba(99, 102, 241, 0.05); border: 1px dashed var(--secondary); padding: 1.5rem; border-radius: 12px; margin-top: 2rem; }
+        .lab-box h4 { color: var(--secondary); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        
+        .key-points {
+            background: rgba(16, 185, 129, 0.05);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+        .key-points h4 { color: #10b981; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px; }
+        .key-points ul { list-style: none; padding: 0; }
+        .key-points li { margin-bottom: 0.5rem; color: #d1d5db; display: flex; align-items: flex-start; gap: 10px; }
+        .key-points li::before { content: "✔"; color: #10b981; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">CertEngine Masterclass</div>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="certification.html">Certification</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="#" onclick="logoutStudent()">Logout</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="notes-layout">
+            <aside class="sidebar">
+                <h3>C Certification Syllabus</h3>
+                <ul>
+                    <li><a href="#mod1">Module 1: C Foundations</a></li>
+                    <li><a href="#mod2">Module 2: Control & Logic</a></li>
+                    <li><a href="#mod3">Module 3: Arrays & Strings</a></li>
+                    <li><a href="#mod4">Module 4: Pointers & Funcs</a></li>
+                    <li><a href="#mod5">Module 5: Memory & Files</a></li>
+                </ul>
+            </aside>
+
+            <div class="content">
+                <!-- MODULE 1 -->
+                <section id="mod1" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 1</span>
+                    <h2>Module 1: C Foundations</h2>
+                    <p>C is a powerful general-purpose programming language. It is **statically typed**, meaning variable types are checked at compile time, and it provides low-level access to system memory.</p>
+                    
+                    <h3>1.1 Basic Structure of a C Program</h3>
+                    <p>Every C program starts execution from the <code>main()</code> function. Preprocessor directives (like <code>#include</code>) are used to include libraries.</p>
+                    <div class="code-block">
+// Syntax
+#include <header.h>
+int main() {
+    // code
+    return 0;
+}
+                    </div>
+
+                    <h3>1.2 Deep Dive: Data Types & Format Specifiers</h3>
+                    <p>Understanding memory size is critical in C. The <code>sizeof()</code> operator is used to find the size of any type in bytes.</p>
+                    <table>
+                        <thead>
+                            <tr><th>Type</th><th>Size</th><th>Format</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>int</td><td>4 Bytes</td><td>%d</td><td>Whole numbers.</td></tr>
+                            <tr><td>float</td><td>4 Bytes</td><td>%f</td><td>Decimal numbers (6 places).</td></tr>
+                            <tr><td>char</td><td>1 Byte</td><td>%c</td><td>Single characters / Small ints.</td></tr>
+                            <tr><td>double</td><td>8 Bytes</td><td>%lf</td><td>High precision decimals.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: IO & Arithmetic</h4>
+                        <div class="code-block">
+#include <stdio.h>
+
+int main() {
+    int a, b;
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+    
+    float avg = (float)(a + b) / 2; // Type casting for precision
+    printf("Sum: %d\n", a + b);
+    printf("Average: %.2f\n", avg);
+    
+    return 0;
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 1: Key Highlights</h4>
+                        <ul>
+                            <li>C is statically typed and provides low-level memory access.</li>
+                            <li>The <code>sizeof()</code> operator returns the size of a data type in bytes.</li>
+                            <li>Type casting (e.g., <code>(float)</code>) is essential for precision in division.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 2 -->
+                <section id="mod2" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 2</span>
+                    <h2>Module 2: Control Flow & Operators</h2>
+                    <p>Logic in C is controlled via branches (if-else, switch) and loops (for, while, do-while).</p>
+                    
+                    <h3>2.1 The Switch-Case Statement</h3>
+                    <p>Used for multi-way branching. **CRITICAL:** If a <code>break</code> is missing, execution "falls through" to the next case.</p>
+                    <div class="code-block">
+// Syntax
+switch(expression) {
+    case constant: // code; break;
+    default: // code;
+}
+                    </div>
+
+                    <h3>2.2 Loop Variants</h3>
+                    <ul>
+                        <li><strong>For:</strong> Used when the number of iterations is known.</li>
+                        <li><strong>While:</strong> Pre-test loop (check condition first).</li>
+                        <li><strong>Do-While:</strong> Post-test loop (always runs at least once).</li>
+                    </ul>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Loop Patterns & Ternary Logic</h4>
+                        <div class="code-block">
+#include <stdio.h>
+
+int main() {
+    // Nested Loop for Pattern
+    for(int i=1; i<=3; i++) {
+        for(int j=1; j<=i; j++) {
+            printf("* ");
+        }
+        printf("\n");
+    }
+    
+    // Ternary Operator: (condition) ? true : false
+    int age = 20;
+    (age >= 18) ? printf("Eligible") : printf("Not Eligible");
+    
+    return 0;
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 2: Key Highlights</h4>
+                        <ul>
+                            <li><code>break</code> is mandatory in switch-case to prevent unexpected fall-through.</li>
+                            <li>A <code>do-while</code> loop always executes at least once before checking the condition.</li>
+                            <li>Ternary operators provide a concise shorthand for simple if-else logic.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 3 -->
+                <section id="mod3" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 3</span>
+                    <h2>Module 3: Arrays & Strings</h2>
+                    <p>Arrays are contiguous memory locations of the same type. Strings in C are simply character arrays ending with <code>\0</code>.</p>
+                    
+                    <h3>3.1 Array Memory Layout</h3>
+                    <p>An array name acts as a pointer to its first element. <code>arr[i]</code> is equivalent to <code>*(arr + i)</code>.</p>
+                    <div class="code-block">
+// Syntax
+int arr[5] = {10, 20, 30, 40, 50};
+                    </div>
+
+                    <h3>3.2 String Handling (string.h)</h3>
+                    <p>Since C doesn't have a native 'String' type, we use library functions like <code>strlen</code>, <code>strcpy</code>, and <code>strcmp</code>.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: String Manipulation</h4>
+                        <div class="code-block">
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s1[20] = "Cert";
+    char s2[20] = "Engine";
+    
+    strcat(s1, s2); // Concatenation
+    printf("Full Name: %s\n", s1);
+    printf("Length: %zu\n", strlen(s1));
+    
+    if(strcmp(s1, "CertEngine") == 0) {
+        printf("Strings Match!\n");
+    }
+    return 0;
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 3: Key Highlights</h4>
+                        <ul>
+                            <li>Arrays are 0-indexed and store elements in contiguous memory locations.</li>
+                            <li>Strings in C are character arrays that must end with a null terminator (<code>\0</code>).</li>
+                            <li>Library functions like <code>strcmp</code> return 0 if two strings are identical.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 4 -->
+                <section id="mod4" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 4</span>
+                    <h2>Module 4: Pointers & Functions</h2>
+                    <p>Pointers are the most powerful feature of C, allowing direct manipulation of memory addresses.</p>
+                    
+                    <h3>4.1 Pointer Syntax</h3>
+                    <p><code>&</code> is the "Address-of" operator. <code>*</code> is the "Value-at-address" (Dereference) operator.</p>
+                    <div class="code-block">
+int x = 10;
+int *p = &x; // p stores address of x
+printf("%d", *p); // prints 10
+                    </div>
+
+                    <h3>4.2 Call by Value vs Call by Reference</h3>
+                    <p>To modify a variable inside a function, you must pass its **address** (pointer).</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Swapping with Pointers</h4>
+                        <div class="code-block">
+#include <stdio.h>
+
+void swap(int *n1, int *n2) {
+    int temp = *n1;
+    *n1 = *n2;
+    *n2 = temp;
+}
+
+int main() {
+    int a = 5, b = 10;
+    swap(&a, &b); // Passing addresses
+    printf("a: %d, b: %d", a, b);
+    return 0;
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 4: Key Highlights</h4>
+                        <ul>
+                            <li>Pointers store memory addresses, not actual values.</li>
+                            <li>Dereferencing (<code>*p</code>) allows you to access or modify the value at a specific address.</li>
+                            <li>Passing by reference (addresses) is required to modify variables inside a function.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- MODULE 5 -->
+                <section id="mod5" class="note-section glass-card">
+                    <span class="test-tip">EXAM MODULE 5</span>
+                    <h2>Module 5: Memory Management & Files</h2>
+                    <p>Advanced C programming involves managing the **Heap** and interacting with the file system.</p>
+                    
+                    <h3>5.1 Dynamic Memory Allocation (stdlib.h)</h3>
+                    <ul>
+                        <li><strong>malloc:</strong> Allocates raw memory.</li>
+                        <li><strong>calloc:</strong> Allocates and clears (sets to zero).</li>
+                        <li><strong>free:</strong> Prevents memory leaks by releasing memory.</li>
+                    </ul>
+
+                    <h3>5.2 Structures (struct)</h3>
+                    <p>Used to create user-defined data types by grouping different variables.</p>
+
+                    <div class="lab-box">
+                        <h4>💻 Master Program: Structs & File IO</h4>
+                        <div class="code-block">
+#include <stdio.h>
+
+struct Student {
+    int id;
+    char name[20];
+};
+
+int main() {
+    struct Student s = {101, "Nitin"};
+    
+    FILE *fptr = fopen("data.txt", "w");
+    if(fptr != NULL) {
+        fprintf(fptr, "ID: %d, Name: %s", s.id, s.name);
+        fclose(fptr);
+        printf("Data written to file successfully.");
+    }
+    return 0;
+}
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>🎯 Module 5: Key Highlights</h4>
+                        <ul>
+                            <li>Dynamic memory (<code>malloc/calloc</code>) is allocated on the Heap and must be <code>free</code>d.</li>
+                            <li>Structures (<code>struct</code>) allow grouping of related variables of different types.</li>
+                            <li>File handling requires checking for <code>NULL</code> to ensure the file was opened correctly.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <a href="test.html?subject=c" class="btn" style="max-width: 400px; text-decoration: none; display: inline-block; padding: 1.5rem; font-size: 1.3rem;">🚀 Attempt C Master Certification Test</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('studentLoggedIn') === 'true';
+            const sub = localStorage.getItem('studentSubject');
+            const layout = document.querySelector('.notes-layout');
+            
+            if (!isLoggedIn) {
+                if (layout) layout.style.display = 'none';
+                
+                const gateHTML = `
+                    <div id="premium-restricted-gate" style="margin: 5rem auto; max-width: 800px; width: 90%; text-align: center; padding: 5rem 2rem; border: 2px dashed rgba(56, 189, 248, 0.3); border-radius: 40px; background: rgba(13, 17, 23, 0.8); backdrop-filter: blur(20px); animation: fadeInUp 0.8s ease;">
+                        <div style="font-size: 7rem; margin-bottom: 2rem; filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.4));">🔒</div>
+                        <h2 style="color: #38bdf8; margin-bottom: 2rem; font-size: 3rem; font-weight: 800; letter-spacing: -1px;">Access Restricted</h2>
+                        <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 4rem; font-size: 1.2rem; line-height: 1.8; max-width: 500px; margin-left: auto; margin-right: auto;">Please register or login with your account for all the course and sandbox.</p>
+                        <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #3b82f6; border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4);">Student Portal Login</a>
+                            <a href="login.html" class="btn" style="min-width: 250px; padding: 1.5rem; text-decoration: none; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; font-weight: 700; font-size: 1.1rem; box-shadow: 0 15px 30px rgba(0,0,0,0.3);">Register Account</a>
+                        </div>
+                    </div>
+                `;
+                document.querySelector('main').insertAdjacentHTML('afterbegin', gateHTML);
+            } else if (sub && sub !== 'C') {
+                const banner = document.createElement('div');
+                banner.innerHTML = `
+                    <div style="background: rgba(16, 185, 129, 0.1); border-bottom: 1px solid rgba(16, 185, 129, 0.3); padding: 1rem; text-align: center; color: #10b981; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 15px;">
+                        <span>⚠️ You are currently viewing the C track as a secondary course (Primary: ${sub}).</span>
+                        <button onclick="localStorage.setItem('studentSubject', 'C'); location.reload();" style="background: #10b981; border: none; color: white; padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 800;">Switch to C Primary</button>
+                    </div>
+                `;
+                document.body.prepend(banner);
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
